@@ -1,11 +1,8 @@
-import Image from "next/image";
+import { BadgeCheck, Coins, Handshake, HardHat, Leaf, Store, Target, Users } from "lucide-react";
 import Link from "next/link";
-import { Closing } from "@/components/closing";
-import { PageHero } from "@/components/page-hero";
-import { SectionHead } from "@/components/section-head";
-import { mission, values, vision } from "@/content/company";
-import hero from "@/images/general/packaging.jpg";
-import bottling from "@/images/general/bottling.jpg";
+import { Closing, VisionCard } from "@/components/sections";
+import { ArrowLink, CheckList, IconTile, OffsetPhoto, PageHero, SectionHeading } from "@/components/ui";
+import { mission, values } from "@/content/company";
 import cleaningInPlace from "@/images/site/cleaning-in-place.jpg";
 import conveyorScrub from "@/images/site/conveyor-scrub.jpg";
 import { pageMetadata } from "@/lib/metadata";
@@ -17,10 +14,10 @@ export const metadata = pageMetadata(
 );
 
 const strategy = [
-  { title: "Cost-effective solutions", text: "We shape each solution around what the client needs and what it will cost to run." },
-  { title: "Joint ventures", text: "On major projects we join forces with established companies in the construction industry." },
-  { title: "Specialist skills when needed", text: "Where a job calls for skills we do not have in-house, we bring in specialists so the quality holds." },
-  { title: "Support for small business", text: "We buy goods and services from small businesses wherever we can." },
+  { title: "Cost-effective solutions", icon: Coins, text: "We shape each solution around what the client needs and what it will cost to run." },
+  { title: "Joint ventures", icon: Handshake, text: "On major projects we join forces with established companies in the construction industry." },
+  { title: "Specialist skills when needed", icon: Users, text: "Where a job calls for skills we do not have in-house, we bring in specialists so the quality holds." },
+  { title: "Support for small business", icon: Store, text: "We buy goods and services from small businesses wherever we can." },
 ];
 
 const community = [
@@ -33,16 +30,19 @@ const community = [
 const commitments = [
   {
     title: "Quality commitment",
+    icon: BadgeCheck,
     text: "We commit to excellent, individually tailored work, honest business and a 24-hour service with a guaranteed response time.",
     href: "/health-safety#quality",
   },
   {
     title: "Environmental responsibility",
+    icon: Leaf,
     text: "We work to meet statutory requirements, prevent pollution and solve our own environmental and conservation problems.",
     href: "/health-safety#environment",
   },
   {
     title: "Health and safety commitment",
+    icon: HardHat,
     text: "We run our operations to protect employees, clients and everyone else affected by our daily work.",
     href: "/health-safety#health-and-safety",
   },
@@ -55,136 +55,114 @@ export default function AboutPage() {
         eyebrow="About us"
         title="About Kamuchi Engineering"
         intro="Kamuchi Engineering Pty Limited was founded to contribute positively to the nation: to give clients top-class service, and to take its social and environmental responsibilities seriously."
-        image={hero}
-        position="50% 40%"
       />
 
-      <section className="wrap grid gap-x-16 gap-y-10 py-24 lg:grid-cols-12 lg:py-36">
-        <div className="rise lg:col-span-6">
-          <p className="eyebrow mb-6">How we started</p>
-          <h2 className="t-1">Most failures start with maintenance nobody had time for</h2>
-        </div>
-        <div className="lead rise grid gap-5 lg:col-span-6 lg:pt-12">
-          <p>
-            Kamuchi began with an observation about production plants. Most equipment failures come from a lack
-            of effective maintenance, because the people responsible for it are already overwhelmed.
-          </p>
-          <p>
-            Cleaning is the first form of maintenance. It exposes potential failures before they stop a line. So
-            the company was formed to remove microbial, chemical and physical contamination from machinery, and to
-            help other companies get a longer life from their equipment.
-          </p>
-          <p>
-            Alongside that work we offer a full range of air conditioning and refrigeration services for office
-            blocks, hotels, hospitals, homes and industrial plants. Our people are highly qualified and
-            experienced, with complementary skills in management, so clients can bring us the whole job at an
-            affordable cost and get on with their own business.
-          </p>
-          <p className="mt-3">
-            <Link href="/industrial-cleaning" className="link">
+      <section className="wrap grid items-center gap-x-16 gap-y-14 py-20 sm:py-24 lg:grid-cols-2">
+        <OffsetPhoto
+          src={cleaningInPlace}
+          alt="Kamuchi technician in a hard hat cleaning between machines"
+          position="50% 28%"
+        />
+        <div>
+          <SectionHeading left eyebrow="How we started" title="Most failures start with maintenance nobody had time for" />
+          <div className="lead mt-5 grid gap-4">
+            <p>
+              Kamuchi began with an observation about production plants. Most equipment failures come from a lack
+              of effective maintenance, because the people responsible for it are already overwhelmed.
+            </p>
+            <p>
+              Cleaning is the first form of maintenance. It exposes potential failures before they stop a line. So
+              the company was formed to remove microbial, chemical and physical contamination from machinery, and to
+              help other companies get a longer life from their equipment.
+            </p>
+            <p>
+              Alongside that work we offer a full range of air conditioning and refrigeration services for office
+              blocks, hotels, hospitals, homes and industrial plants. Our people are highly qualified and
+              experienced, with complementary skills in management, so clients can bring us the whole job at an
+              affordable cost and get on with their own business.
+            </p>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/industrial-cleaning" className="btn btn-red">
               Our cleaning process
             </Link>
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-ivory">
-        <div className="wrap grid gap-x-20 gap-y-16 py-24 lg:grid-cols-12 lg:items-center lg:py-36">
-          <div className="relative mr-6 mb-14 lg:col-span-5 lg:mr-10">
-            <Image
-              src={bottling}
-              alt="Bottles standing under a filling machine"
-              sizes="(min-width: 1024px) 38vw, 90vw"
-              className="reveal aspect-[4/5] w-full object-cover"
-            />
-            <Image
-              src={conveyorScrub}
-              alt="Kamuchi team members scrubbing conveyor supports over a bucket of water"
-              sizes="(min-width: 1024px) 20vw, 50vw"
-              className="absolute -right-6 -bottom-14 aspect-square w-1/2 border-8 border-ivory object-cover object-[50%_35%] lg:-right-10"
-            />
-          </div>
-          <div className="rise lg:col-span-7">
-            <h2 className="eyebrow mb-6 font-semibold">Our vision</h2>
-            <p className="font-serif text-[clamp(1.9rem,1.4rem+2vw,3.1rem)] leading-[1.14] text-ink italic">{vision}</p>
-            <h2 className="eyebrow mt-14 mb-5 font-semibold">Our mission</h2>
-            <ul className="border-t border-line">
-              {mission.map((m) => (
-                <li key={m} className="lead border-b border-line py-4 text-ink">
-                  {m}
-                </li>
-              ))}
-            </ul>
+            <Link href="/services" className="btn btn-outline">
+              Our services
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="on-dark bg-night">
-        <div className="wrap py-24 lg:py-36">
-          <SectionHead eyebrow="Our values" title="What we value" />
-          <dl className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {values.map((v) => (
-              <div key={v.title} className="group bg-night p-8 transition-colors duration-700 hover:bg-[#25262b] lg:p-10">
-                <dt className="t-3 text-ink">{v.title}</dt>
-                <dd className="mt-4">{v.text}</dd>
-                <span aria-hidden="true" className="mt-8 block h-px w-10 bg-accent transition-[width] duration-700 group-hover:w-24" />
-              </div>
-            ))}
-          </dl>
+      <section className="bg-sky-soft py-20 sm:py-24">
+        <div className="wrap grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+          <VisionCard />
+          <div className="card p-8 sm:p-10">
+            <IconTile icon={Target} />
+            <h2 className="t-2 mt-5 mb-5">Our mission</h2>
+            <CheckList items={mission} />
+          </div>
         </div>
       </section>
 
-      <section className="wrap grid gap-x-20 gap-y-14 py-24 lg:grid-cols-12 lg:py-36">
-        <div className="rise lg:col-span-5">
-          <p className="eyebrow mb-6">Business strategy</p>
-          <h2 className="t-2">How we do business</h2>
-        </div>
-        <dl className="lg:col-span-7">
-          {strategy.map((s) => (
-            <div key={s.title} className="rise grid gap-x-10 gap-y-2 border-t border-line py-7 last:border-b sm:grid-cols-2 sm:items-baseline">
-              <dt className="t-3 text-ink">{s.title}</dt>
-              <dd>{s.text}</dd>
-            </div>
+      <section className="wrap py-20 sm:py-24">
+        <SectionHeading eyebrow="Our values" title="What we value" />
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {values.map((v) => (
+            <li key={v.title} className="card p-7">
+              <IconTile icon={v.icon} tone="pale" />
+              <h3 className="t-3 mt-5">{v.title}</h3>
+              <p className="note mt-2">{v.text}</p>
+            </li>
           ))}
-        </dl>
+        </ul>
       </section>
 
-      <section className="grid bg-ivory lg:grid-cols-2">
-        <div className="relative min-h-[26rem]">
-          <Image
-            src={cleaningInPlace}
-            alt="Kamuchi technician in a hard hat cleaning between machines"
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-[50%_30%]"
-          />
-        </div>
-        <div className="rise px-[var(--gutter)] py-20 lg:py-32 lg:pl-20">
-          <p className="eyebrow mb-6">In our communities</p>
-          <h2 className="t-2 max-w-lg">Local jobs, skills and communities</h2>
-          <ul className="mt-9 max-w-xl">
-            {community.map((c) => (
-              <li key={c} className="border-t border-line py-5">
-                {c}
+      <section className="on-dark bg-navy-900 py-20 sm:py-24">
+        <div className="wrap">
+          <SectionHeading eyebrow="Business strategy" title="How we do business" />
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {strategy.map((s) => (
+              <li key={s.title} className="rounded-2xl bg-white/5 p-7 ring-1 ring-white/10">
+                <IconTile icon={s.icon} />
+                <h3 className="t-3 mt-6">{s.title}</h3>
+                <p className="note mt-2">{s.text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="wrap py-24 lg:py-36">
-        <h2 className="eyebrow mb-10 font-semibold">What we commit to</h2>
-        <ul className="grid gap-px bg-line lg:grid-cols-3">
-          {commitments.map((c) => (
-            <li key={c.title} className="bg-white">
-              <Link href={c.href} className="group flex h-full flex-col py-8 transition-colors duration-500 hover:bg-ivory lg:p-10">
-                <h3 className="t-3">{c.title}</h3>
-                <p className="mt-4 mb-8">{c.text}</p>
-                <span className="label mt-auto text-accent!">Read more</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <section className="wrap grid items-center gap-x-16 gap-y-14 py-20 sm:py-24 lg:grid-cols-2">
+        <div>
+          <SectionHeading left eyebrow="In our communities" title="Local jobs, skills and communities" />
+          <CheckList items={community} className="mt-7" />
+        </div>
+        <OffsetPhoto
+          src={conveyorScrub}
+          alt="Kamuchi team members scrubbing conveyor supports over a bucket of water"
+          panel="red"
+          position="50% 35%"
+        />
+      </section>
+
+      <section className="bg-sky-soft py-20 sm:py-24">
+        <div className="wrap">
+          <SectionHeading eyebrow="Our commitments" title="What we commit to" />
+          <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+            {commitments.map((c) => (
+              <li key={c.title} className="card flex flex-col items-start p-7 sm:p-8">
+                <IconTile icon={c.icon} />
+                <h3 className="t-3 mt-5">{c.title}</h3>
+                <p className="mt-2 mb-6">{c.text}</p>
+                <div className="mt-auto">
+                  <ArrowLink href={c.href}>
+                    Read more<span className="sr-only"> about our {c.title.toLowerCase()}</span>
+                  </ArrowLink>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <Closing title="Which machine should we look at first?" text="Tell us about your building, plant or line, and which country it is in." />

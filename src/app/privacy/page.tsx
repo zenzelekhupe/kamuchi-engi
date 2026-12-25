@@ -1,6 +1,5 @@
 import { email, officeList, telHref } from "@/content/site";
-import { PageHero } from "@/components/page-hero";
-import hero from "@/images/general/commercial-property.jpg";
+import { PageHero } from "@/components/ui";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
@@ -15,10 +14,8 @@ export default function PrivacyPage() {
       <PageHero
         title="Privacy policy"
         intro="This policy explains what happens to the personal information you send us through this website. It is written with South Africa's Protection of Personal Information Act (POPIA) and Zambia's Data Protection Act in mind."
-        image={hero}
-        small
       />
-      <article className="wrap py-16 lg:py-24 [&_h2]:mt-12 [&_h2]:text-[2rem] [&_h2]:leading-tight [&_h2:first-child]:mt-0 [&_li]:mt-2 [&_p]:mt-4 [&>*]:mx-auto [&>*]:max-w-3xl">
+      <article className="wrap py-16 sm:py-20"><div className="prose-page max-w-3xl">
       <h2>Who is responsible</h2>
       <p>
         Kamuchi Engineering Pty Limited (registration 2011/135696/07) in South Africa, and Kamuchi Plan
@@ -27,7 +24,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2>What we collect</h2>
-      <ul className="list-disc pl-5 marker:text-accent">
+      <ul>
         <li>Your name, company name, email address, phone number and country</li>
         <li>The service you need and the message you write</li>
         <li>Documents or photographs you choose to attach to a quotation request</li>
@@ -74,7 +71,7 @@ export default function PrivacyPage() {
         </a>{" "}
         or call us:
       </p>
-      <ul className="list-disc pl-5 marker:text-accent">
+      <ul>
         {officeList.map((office) => (
           <li key={office.id}>
             {office.city}:{" "}
@@ -88,7 +85,7 @@ export default function PrivacyPage() {
         If you are not satisfied with our answer, you may complain to the Information Regulator in South Africa
         or the Office of the Data Protection Commissioner in Zambia.
       </p>
-      </article>
+      </div></article>
     </>
   );
 }

@@ -34,7 +34,7 @@ The endpoint checks every field on the server, checks each attachment's real fil
 | What | Where |
 | --- | --- |
 | Phone numbers, email, offices | `src/content/site.ts` |
-| Services | `src/content/services.ts` |
+| Services, one page each | `src/content/services.ts` |
 | Industries, references, benefits, values, cleaning steps | `src/content/company.ts` |
 | Gallery | `src/content/gallery.ts` |
 

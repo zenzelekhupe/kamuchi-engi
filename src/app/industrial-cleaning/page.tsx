@@ -1,9 +1,8 @@
+import { ClipboardList, Droplets, Gauge, Nut, TimerReset, Wrench } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { Closing } from "@/components/closing";
-import { PageHero } from "@/components/page-hero";
-import { SectionHead } from "@/components/section-head";
-import { cleaningSteps } from "@/content/company";
+import { CleaningSteps, Closing } from "@/components/sections";
+import { IconTile, OffsetPhoto, PageHero, SectionHeading } from "@/components/ui";
 import bottleWasher from "@/images/site/bottle-washer.jpg";
 import caseWasher from "@/images/site/case-washer.jpg";
 import cleaningInPlace from "@/images/site/cleaning-in-place.jpg";
@@ -34,27 +33,27 @@ const working: Plate[] = [
 ];
 
 const benefits = [
-  { title: "Improved equipment lifespan", text: "Clean, maintained machines avoid the damage that neglect causes." },
-  { title: "Reduced production interruptions", text: "Probable causes of stoppages are found and dealt with in time." },
-  { title: "Better plant hygiene", text: "Scheduled cleaning keeps dust and moisture from settling on equipment." },
-  { title: "Fewer unnecessary spare parts", text: "Without the dirt paste that grinds moving parts, components last longer." },
-  { title: "Improved maintenance planning", text: "Your engineers work from a clear list instead of reacting to breakdowns." },
-  { title: "Better operational efficiency", text: "Production teams produce while we look after the machines." },
+  { title: "Improved equipment lifespan", icon: Wrench, text: "Clean, maintained machines avoid the damage that neglect causes." },
+  { title: "Reduced production interruptions", icon: TimerReset, text: "Probable causes of stoppages are found and dealt with in time." },
+  { title: "Better plant hygiene", icon: Droplets, text: "Scheduled cleaning keeps dust and moisture from settling on equipment." },
+  { title: "Fewer unnecessary spare parts", icon: Nut, text: "Without the dirt paste that grinds moving parts, components last longer." },
+  { title: "Improved maintenance planning", icon: ClipboardList, text: "Your engineers work from a clear list instead of reacting to breakdowns." },
+  { title: "Better operational efficiency", icon: Gauge, text: "Production teams produce while we look after the machines." },
 ];
 
 function Plates({ plates }: { plates: Plate[] }) {
   return (
-    <div className="grid gap-x-7 gap-y-10 sm:grid-cols-3">
+    <div className="mt-10 grid gap-6 sm:grid-cols-3">
       {plates.map((plate) => (
-        <figure key={plate.text}>
+        <figure key={plate.text} className="card overflow-hidden">
           <Image
             src={plate.src}
             alt={plate.alt}
             sizes="(min-width: 640px) 31vw, 92vw"
-            className="reveal aspect-[4/5] w-full object-cover"
+            className="aspect-[5/6] w-full object-cover"
             style={{ objectPosition: plate.position }}
           />
-          <figcaption className="note mt-4 border-t border-line pt-3">{plate.text}</figcaption>
+          <figcaption className="p-5 leading-snug font-semibold text-ink">{plate.text}</figcaption>
         </figure>
       ))}
     </div>
@@ -68,19 +67,28 @@ export default function IndustrialCleaningPage() {
         eyebrow="Industrial cleaning"
         title="Industrial cleaning and maintenance"
         intro="We take microbial, chemical and physical contamination off machinery, and find the failures hiding underneath it."
-        image={conveyorSlime}
-        position="50% 58%"
       >
-        <Link href="/request-a-quote?service=Industrial%20cleaning" className="btn btn-light">
+        <Link href="/request-a-quote?service=Industrial%20cleaning" className="btn btn-red">
           Request a quotation
+        </Link>
+        <Link href="/projects" className="btn btn-outline">
+          See the gallery
         </Link>
       </PageHero>
 
-      <section className="wrap grid gap-x-20 gap-y-14 py-24 lg:grid-cols-12 lg:items-center lg:py-36">
-        <div className="rise lg:col-span-7">
-          <p className="eyebrow mb-6">The principle</p>
-          <h2 className="t-1">People take a bath every day. Why should a production machine go without?</h2>
-          <div className="lead mt-9 grid max-w-2xl gap-5">
+      <section className="wrap grid items-center gap-x-16 gap-y-14 py-20 sm:py-24 lg:grid-cols-2">
+        <OffsetPhoto
+          src={cleaningInPlace}
+          alt="Kamuchi technician in a hard hat cleaning between machines"
+          position="50% 28%"
+        />
+        <div>
+          <SectionHeading
+            left
+            eyebrow="The principle"
+            title="People take a bath every day. Why should a production machine go without?"
+          />
+          <div className="lead mt-5 grid gap-4">
             <p>
               That question is the principle Kamuchi was built on. Dirt left on moving parts turns into a paste
               that speeds up wear. On parts that stand still, it holds moisture and starts corrosion.
@@ -92,62 +100,41 @@ export default function IndustrialCleaningPage() {
             </p>
           </div>
         </div>
-        <Image
-          src={cleaningInPlace}
-          alt="Kamuchi technician in a hard hat cleaning between machines"
-          sizes="(min-width: 1024px) 38vw, 92vw"
-          className="reveal aspect-[4/5] w-full object-cover object-[50%_20%] lg:col-span-5"
-        />
       </section>
 
-      <section className="bg-ivory">
-        <div className="wrap grid gap-24 py-24 lg:gap-32 lg:py-36">
+      <section className="on-dark bg-navy-900 py-20 sm:py-24">
+        <div className="wrap">
+          <SectionHeading eyebrow="The process" title="Seven steps, in this order" />
+          <div className="mt-12">
+            <CleaningSteps />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-sky-soft py-20 sm:py-24">
+        <div className="wrap grid gap-20">
           <div>
-            <SectionHead eyebrow="Before" title="What we find" />
+            <SectionHeading eyebrow="Before" title="What we find" />
             <Plates plates={found} />
           </div>
           <div>
-            <SectionHead eyebrow="In progress" title="Our team at work" />
+            <SectionHeading eyebrow="In progress" title="Our team at work" />
             <Plates plates={working} />
           </div>
         </div>
       </section>
 
-      <section className="on-dark bg-night">
-        <div className="wrap py-24 lg:py-36">
-          <SectionHead eyebrow="The process" title="Seven steps, in this order" />
-          <ol className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {cleaningSteps.map((step, i) => (
-              <li key={step.title} className="bg-night p-8 lg:p-10">
-                <span aria-hidden="true" className="block font-serif text-6xl leading-none text-accent lining-nums">
-                  {i + 1}
-                </span>
-                <h3 className="t-3 mt-7">{step.title}</h3>
-                <p className="note mt-3">{step.text}</p>
-              </li>
-            ))}
-            <li className="flex items-end bg-red p-8 lg:p-10">
-              <Link href="/request-a-quote?service=Industrial%20cleaning" className="link text-white!">
-                Start with an inspection
-              </Link>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section className="wrap grid gap-x-20 gap-y-12 py-24 lg:grid-cols-12 lg:py-36">
-        <div className="rise lg:col-span-4">
-          <p className="eyebrow mb-6">The result</p>
-          <h2 className="t-2">What your plant gains</h2>
-        </div>
-        <dl className="grid gap-x-12 sm:grid-cols-2 lg:col-span-8">
+      <section className="wrap py-20 sm:py-24">
+        <SectionHeading eyebrow="The result" title="What your plant gains" />
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {benefits.map((b) => (
-            <div key={b.title} className="border-t border-line py-7">
-              <dt className="t-3 text-ink">{b.title}</dt>
-              <dd className="mt-2">{b.text}</dd>
-            </div>
+            <li key={b.title} className="card p-7">
+              <IconTile icon={b.icon} tone="pale" />
+              <h3 className="t-3 mt-5">{b.title}</h3>
+              <p className="note mt-2">{b.text}</p>
+            </li>
           ))}
-        </dl>
+        </ul>
       </section>
 
       <Closing

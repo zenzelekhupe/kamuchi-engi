@@ -1,17 +1,14 @@
+import { CircleCheck, Clock } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { EnquiryForm } from "@/components/enquiry-form";
-import { IndustryPanels } from "@/components/industry-panels";
-import { QuoteFinder } from "@/components/quote-finder";
-import { ReferenceWall } from "@/components/reference-wall";
-import { SectionHead } from "@/components/section-head";
-import { Words } from "@/components/words";
-import { benefits, references, vision } from "@/content/company";
-import { serviceCards, serviceOptions, services } from "@/content/services";
-import { email, officeList, telHref, whatsappHref } from "@/content/site";
-import heroImage from "@/images/general/hero-bottling.jpg";
-import pipework from "@/images/general/plant-maintenance.jpg";
-import welding from "@/images/general/fabrication.jpg";
+import { OfficeCard } from "@/components/office-card";
+import { CleaningSteps, Closing, NotSureCard, References, ServiceCard, VisionCard } from "@/components/sections";
+import { ArrowLink, IconTile, OffsetPhoto, SectionHeading } from "@/components/ui";
+import { benefits, industries } from "@/content/company";
+import { serviceCards, serviceOptions } from "@/content/services";
+import { officeList } from "@/content/site";
+import heroImage from "@/images/general/packaging.jpg";
 import bottleWasher from "@/images/site/bottle-washer.jpg";
 import cleaningInPlace from "@/images/site/cleaning-in-place.jpg";
 import conveyorScrub from "@/images/site/conveyor-scrub.jpg";
@@ -24,209 +21,85 @@ export const metadata = pageMetadata(
   "Kamuchi Engineering provides industrial maintenance, refrigeration, air conditioning and packaging engineering from Johannesburg and Lusaka.",
 );
 
-const facts = [
-  ["24-hour", "service, with a guaranteed response time"],
-  ["2", "offices, in Johannesburg and Lusaka"],
-  [String(services.length), "engineering and maintenance services"],
-  [String(references.length), "company references"],
-];
-
 const plantFloor = [
-  { src: conveyorSlime, title: "What we find", text: "Slime built up on conveyor legs and frames", alt: "Conveyor legs and frames coated in slime above a wet red floor", position: "50% 62%" },
-  { src: cleaningInPlace, title: "Cleaning in place", text: "A Kamuchi technician cleaning between machines", alt: "Kamuchi technician in a hard hat and blue overalls cleaning between machines", position: "50% 30%" },
-  { src: bottleWasher, title: "Bottle washer", text: "Bottle washer cleaning in progress", alt: "Blue hose laid out beside a bottle washer during cleaning", position: "50% 60%" },
+  { src: conveyorSlime, title: "What we find", alt: "Conveyor legs and frames coated in slime above a wet red floor", position: "50% 62%" },
+  { src: cleaningInPlace, title: "Cleaning in place", alt: "Kamuchi technician in a hard hat and blue overalls cleaning between machines", position: "50% 30%" },
+  { src: conveyorScrub, title: "Conveyor legs being scrubbed", alt: "Kamuchi team members scrubbing conveyor supports over a bucket of water", position: "50% 35%" },
+  { src: bottleWasher, title: "Bottle washer cleaning", alt: "Blue hose laid out beside a bottle washer during cleaning", position: "50% 60%" },
 ];
 
 export default function HomePage() {
-  const [lead, ...cards] = serviceCards;
-
   return (
     <>
-      <section className="on-dark relative isolate flex min-h-[100svh] items-end overflow-hidden bg-night">
-        <Image
-          src={heroImage}
-          alt="Rows of green glass bottles moving along a wide bottling conveyor"
-          fill
-          preload
-          fetchPriority="high"
-          sizes="100vw"
-          className="slow-zoom -z-20 object-cover object-[60%_50%]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(10_11_13/0.9),rgb(10_11_13/0.5)_60%,rgb(10_11_13/0.55))]"
-        />
-        <div className="wrap pt-36 pb-24 lg:pb-14">
-          <h1 className="t-hero">
-            <span className="block">
-              <Words text="Engineering excellence." />
-            </span>{" "}
-            <span className="block">
-              <Words text="Industrial reliability." />
-            </span>{" "}
-            <span className="block">
-              <Words text="Sustainable performance." />
-            </span>
-          </h1>
-          <p className="lead fade-in mt-7 max-w-xl text-white/85">
-            Kamuchi Engineering delivers integrated engineering, industrial maintenance, refrigeration and
-            packaging solutions that improve operational efficiency, extend equipment life and keep businesses
-            running.
-          </p>
-          <div className="fade-in mt-9 flex flex-wrap gap-4">
-            <Link href="/request-a-quote" className="btn btn-light">
-              Request a quotation
-            </Link>
-            <Link href="/services" className="btn btn-outline">
-              Explore our services
-            </Link>
-          </div>
-          <div className="fade-in mt-12">
-            <QuoteFinder />
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-ivory">
-        <div className="wrap grid gap-x-16 gap-y-8 py-24 lg:grid-cols-12 lg:py-36">
-          <div className="rise lg:col-span-7">
-            <p className="eyebrow mb-6">Kamuchi Engineering</p>
-            <h2 className="t-1">
-              We keep buildings cool and production lines clean, and we make and supply the parts that keep them
-              moving.
-            </h2>
-          </div>
-          <div className="rise lg:col-span-5 lg:pt-12">
-            <p className="lead">
-              We work for domestic, commercial and industrial clients, in both the private and public sectors. Our
-              engineers are qualified and experienced, and backed by a management team with complementary skills.
-              Cooling, maintenance, fabrication and parts all come from one company.
+      <section className="bg-[radial-gradient(34rem_circle_at_0%_20%,var(--color-navy-100),transparent),linear-gradient(to_bottom,var(--color-sky-soft),#fff)]">
+        <div className="wrap grid items-center gap-x-14 gap-y-14 pt-12 pb-16 sm:pt-20 lg:grid-cols-[1.08fr_1fr] lg:py-24">
+          <div className="fade-up">
+            <p className="eyebrow mb-4">Engineering and industrial maintenance</p>
+            <h1 className="t-hero text-[clamp(1.6rem,7.3vw,2.6rem)]! lg:text-[clamp(2.4rem,3.45vw,3.1rem)]!">
+              <span className="block">Engineering excellence.</span>{" "}
+              <span className="block">Industrial reliability.</span>{" "}
+              <span className="block">Sustainable performance.</span>
+            </h1>
+            <p className="lead mt-5 max-w-xl">
+              Kamuchi Engineering delivers integrated engineering, industrial maintenance, refrigeration and
+              packaging solutions that improve operational efficiency, extend equipment life and keep businesses
+              running.
             </p>
-            <Link href="/about" className="link mt-9">
-              About Kamuchi Engineering
-            </Link>
-          </div>
-          <dl className="mt-10 grid grid-cols-2 gap-px bg-line lg:col-span-12 lg:mt-14 lg:grid-cols-4">
-            {facts.map(([figure, label]) => (
-              <div key={label} className="flex flex-col-reverse justify-end bg-ivory py-7 px-4 sm:p-8 lg:p-10">
-                <dt className="note mt-3">{label}</dt>
-                <dd className="font-serif text-[clamp(2.4rem,1.6rem+3vw,4rem)] leading-none whitespace-nowrap text-ink lining-nums">
-                  {figure}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="wrap py-24 lg:py-36">
-        <SectionHead
-          eyebrow="What we do"
-          title="From the chiller on the roof to the roller on the line."
-          link={{ href: "/services", label: "All services" }}
-        />
-        <Link href={lead.href} className="group block">
-          <div className="overflow-hidden">
-            <Image
-              src={lead.image}
-              alt={lead.alt}
-              sizes="(min-width: 1440px) 1344px, 94vw"
-              className="reveal aspect-[4/3] w-full object-cover transition-transform duration-1000 ease-luxe group-hover:scale-[1.03] lg:aspect-[21/9]"
-            />
-          </div>
-          <div className="mt-6 grid gap-2 border-b border-line pb-7 lg:grid-cols-2 lg:items-baseline">
-            <h3 className="t-2 transition-colors duration-500 group-hover:text-accent">{lead.title}</h3>
-            <p className="max-w-lg lg:justify-self-end">{lead.text}</p>
-          </div>
-        </Link>
-        <ul className="mt-14 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-y-16">
-          {cards.map((card) => (
-            <li key={card.title} className="rise">
-              <Link href={card.href} className="group block">
-                <div className="overflow-hidden">
-                  <Image
-                    src={card.image}
-                    alt={card.alt}
-                    sizes="(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 92vw"
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-1000 ease-luxe group-hover:scale-105 sm:aspect-[4/5]"
-                  />
-                </div>
-                <h3 className="t-3 mt-5 transition-colors duration-500 group-hover:text-accent">{card.title}</h3>
-                <p className="note mt-3 border-t border-line pt-3">{card.text}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/request-a-quote" className="btn btn-red">
+                Request a quotation
               </Link>
-            </li>
+              <Link href="/services" className="btn btn-outline">
+                Explore our services
+              </Link>
+            </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.93rem] font-medium text-ink">
+              {["Johannesburg and Lusaka", "Public and private sector", "Qualified engineers"].map((item) => (
+                <li key={item} className="inline-flex items-center gap-2">
+                  <CircleCheck size={18} className="text-red" /> {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="pb-6">
+            <OffsetPhoto src={heroImage} alt="Bottles being filled on a rotary filling machine" panel="red" position="60% 50%" preload>
+              <div className="card absolute right-4 -bottom-6 left-4 flex items-center gap-4 p-4 shadow-card-hover sm:right-auto sm:-left-6 sm:max-w-xs">
+                <IconTile icon={Clock} tone="navy" />
+                <p className="text-[0.93rem] leading-snug font-semibold text-ink">
+                  24-hour service with a guaranteed response time
+                </p>
+              </div>
+            </OffsetPhoto>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap py-20 sm:py-24">
+        <SectionHeading
+          eyebrow="What we do"
+          title="From the chiller on the roof to the roller on the line"
+          text="We keep buildings cool and production lines clean, and we make and supply the parts that keep them moving."
+        />
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {serviceCards.map((card) => (
+            <ServiceCard key={card.title} card={card} />
           ))}
-        </ul>
-      </section>
-
-      <section className="on-dark bg-night">
-        <div className="wrap py-24 lg:py-36">
-          <SectionHead
-            eyebrow="On the plant floor"
-            title="A clean machine shows you what is about to fail."
-            intro="Kamuchi was formed to take contamination off machinery, and most machines are cleaned while production keeps running. Then the worn parts show. We make the minor repairs and give your engineering department a list of everything else that needs scheduling."
-            link={{ href: "/industrial-cleaning", label: "See how the process works" }}
-          />
-          <ul tabIndex={0} aria-label="Photographs from the plant floor" className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto px-[var(--gutter)] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0">
-            {plantFloor.map((photo) => (
-              <li key={photo.title} className="relative w-[78vw] max-w-[24rem] shrink-0 snap-start lg:w-auto lg:max-w-none">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  sizes="(min-width: 1024px) 30vw, 78vw"
-                  className="aspect-[4/5] w-full object-cover"
-                  style={{ objectPosition: photo.position }}
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,rgb(10_11_13/0.9),transparent)] p-6 pt-24 lg:p-8 lg:pt-28">
-                  <h3 className="t-3">{photo.title}</h3>
-                  <p className="note mt-1 text-white/85">{photo.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div className="lg:col-span-3">
+            <NotSureCard wide />
+          </div>
         </div>
       </section>
 
-      <section className="bg-ivory">
-        <div className="wrap py-24 lg:py-36">
-          <SectionHead
-            eyebrow="Industries"
-            title="From bottling halls to hospital wards."
-            link={{ href: "/industries", label: "Industries we serve" }}
+      <section className="wrap grid items-start gap-x-14 gap-y-12 pb-20 sm:pb-24 lg:grid-cols-[1fr_1.6fr]">
+        <div className="lg:sticky lg:top-38">
+          <SectionHeading
+            left
+            eyebrow="Why choose Kamuchi"
+            title="What a maintained plant gives back"
+            text="Most equipment failures come from a lack of effective maintenance, because the people responsible for it are already overwhelmed. That is the work we take off their hands."
           />
-          <IndustryPanels />
-        </div>
-      </section>
-
-      <section className="wrap grid gap-x-20 gap-y-16 py-24 lg:grid-cols-2 lg:items-center lg:py-40">
-        <div className="relative mr-6 mb-14 lg:mr-10">
-          <Image
-            src={pipework}
-            alt="Blue motor and stainless pipework in a processing plant"
-            sizes="(min-width: 1024px) 44vw, 90vw"
-            className="reveal aspect-[4/5] w-full object-cover"
-          />
-          <Image
-            src={conveyorScrub}
-            alt="Kamuchi team members scrubbing conveyor supports over a bucket of water"
-            sizes="(min-width: 1024px) 22vw, 50vw"
-            className="absolute -right-6 -bottom-14 aspect-square w-1/2 border-8 border-white object-cover object-[50%_35%] lg:-right-10"
-          />
-        </div>
-        <div className="rise">
-          <p className="eyebrow mb-6">About the company</p>
-          <h2 className="t-2">Most failures start with maintenance nobody had time for.</h2>
-          <p className="lead mt-8">
-            Kamuchi began with an observation about production plants: most equipment failures come from a lack of
-            effective maintenance, because the people responsible for it are already overwhelmed. Cleaning is the
-            first form of maintenance, so that is where we started.
-          </p>
-          <figure className="mt-10 border-l border-accent pl-6">
-            <blockquote className="font-serif text-[1.65rem] leading-snug text-ink italic">“{vision}”</blockquote>
-            <figcaption className="label mt-4 text-body!">Our vision</figcaption>
-          </figure>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link href="/about" className="btn btn-outline">
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/about" className="btn btn-red">
               About us
             </Link>
             <Link href="/health-safety" className="btn btn-outline">
@@ -234,68 +107,122 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-      </section>
-
-      <section className="on-dark relative isolate overflow-hidden bg-night">
-        <Image src={welding} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-25" />
-        <div className="wrap py-24 lg:py-36">
-          <SectionHead eyebrow="Why choose Kamuchi" title="What a maintained plant gives back." />
-          <dl className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {benefits.map((b) => (
-              <div key={b.title} className="group bg-[rgb(17_18_21/0.93)] p-8 transition-colors duration-700 hover:bg-[#25262b] lg:p-9">
-                <dt className="t-3 text-ink lg:min-h-[2.3em]">{b.title}</dt>
-                <dd className="note mt-4">{b.text}</dd>
-                <span aria-hidden="true" className="mt-7 block h-px w-10 bg-accent transition-[width] duration-700 group-hover:w-24" />
+        <ul className="grid gap-5 sm:grid-cols-2">
+          {benefits.map((b) => (
+            <li key={b.title} className="rounded-2xl border border-line bg-sky-soft/70 p-5 max-sm:flex max-sm:gap-4 sm:p-6">
+              <IconTile icon={b.icon} tone="white" />
+              <div>
+                <h3 className="leading-snug sm:mt-4">{b.title}</h3>
+                <p className="note mt-1.5">{b.text}</p>
               </div>
-            ))}
-          </dl>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="on-dark bg-navy-900 py-20 sm:py-24">
+        <div className="wrap">
+          <SectionHeading
+            eyebrow="How we work"
+            title="Cleaning is the first form of maintenance"
+            text="Most machines can be cleaned while production keeps running. Seven steps take a line from dirty to dependable."
+          />
+          <div className="mt-12">
+            <CleaningSteps />
+          </div>
         </div>
       </section>
 
-      <section className="wrap py-24 lg:py-36">
-        <h2 className="eyebrow mb-8 text-center font-semibold">Company references</h2>
-        <ReferenceWall />
-      </section>
-
-      <section id="contact" className="on-dark bg-night">
-        <div className="wrap grid gap-16 py-24 lg:grid-cols-2 lg:py-32">
-          <div className="rise">
-            <p className="eyebrow mb-5">Contact</p>
-            <h2 className="t-1">Tell us what is giving you trouble.</h2>
-            <p className="lead mt-6 max-w-lg">
-              Call or WhatsApp the office nearest to your site, or send the details here and we will tell you what
-              we would do about it.
+      <section className="wrap py-20 sm:py-24">
+        <div className="on-dark grid items-center gap-x-14 gap-y-10 rounded-[2rem] bg-[radial-gradient(30rem_circle_at_100%_0%,rgb(209_26_31/0.35),transparent),linear-gradient(to_bottom_right,var(--color-navy-800),var(--color-navy-950))] p-6 sm:p-12 lg:grid-cols-2 lg:p-16">
+          <div>
+            <p className="eyebrow mb-3">On the plant floor</p>
+            <h2 className="t-hero text-[clamp(2rem,1.6rem+1.6vw,2.9rem)]!">A clean machine shows you what is about to fail.</h2>
+            <p className="lead mt-5">
+              With the dirt gone, the worn parts show. We make the minor repairs and give your engineering
+              department a list of everything else that needs scheduling.
             </p>
-            <ul className="mt-12 grid gap-9">
-              {officeList.map((office) => (
-                <li key={office.id} className="border-t border-line pt-6">
-                  <h3 className="label text-body!">
-                    {office.city}, {office.country}
-                  </h3>
-                  <a href={telHref(office)} className="t-2 mt-1 inline-block font-serif text-ink lining-nums transition-colors hover:text-accent">
-                    {office.phone}
-                  </a>
-                  <p className="mt-3">
-                    <a href={whatsappHref(office)} target="_blank" rel="noopener noreferrer" className="link">
-                      WhatsApp {office.city}
-                    </a>
-                  </p>
-                </li>
-              ))}
-              <li className="border-t border-line pt-6">
-                <h3 className="label text-body!">Email</h3>
-                <a href={`mailto:${email}`} className="mt-1 inline-block font-serif text-[1.9rem] text-ink transition-colors hover:text-accent">
-                  {email}
-                </a>
-              </li>
-            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/industrial-cleaning" className="btn btn-red">
+                Industrial cleaning
+              </Link>
+              <Link href="/projects" className="btn btn-ghost">
+                See the gallery
+              </Link>
+            </div>
           </div>
-          <div className="border border-line p-6 sm:p-12 lg:ml-8">
-            <h2 className="t-3 mb-9">Send us a message</h2>
-            <EnquiryForm kind="contact" services={serviceOptions} />
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4">
+            {plantFloor.map((photo) => (
+              <li key={photo.title}>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  sizes="(min-width: 1024px) 17rem, 44vw"
+                  className="aspect-square w-full rounded-2xl object-cover"
+                  style={{ objectPosition: photo.position }}
+                />
+                <p className="note mt-2 leading-snug! font-semibold text-white">{photo.title}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-sky-soft py-20 sm:py-24">
+        <div className="wrap">
+          <SectionHeading
+            eyebrow="Industries"
+            title="From bottling halls to hospital wards"
+            text="We work for domestic, commercial and industrial clients, in both the private and public sectors."
+          />
+          <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+            {industries.map((industry) => (
+              <li key={industry.id}>
+                <Link href={`/industries#${industry.id}`} className="card card-link block h-full overflow-hidden">
+                  <Image
+                    src={industry.image}
+                    alt=""
+                    sizes="(min-width: 1024px) 19rem, 46vw"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <h3 className="p-4 leading-snug sm:p-5">{industry.title}</h3>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10 text-center">
+            <ArrowLink href="/industries">How we work in each industry</ArrowLink>
+          </p>
+        </div>
+      </section>
+
+      <section className="wrap grid gap-12 py-20 sm:py-24">
+        <References />
+        <VisionCard />
+      </section>
+
+      <section id="contact" className="bg-sky-soft py-20 sm:py-24">
+        <div className="wrap">
+          <SectionHeading
+            eyebrow="Contact"
+            title="Tell us what is giving you trouble"
+            text="Call or WhatsApp the office nearest to your site, or send the details here."
+          />
+          <div className="mt-12 grid items-start gap-6 lg:grid-cols-[1fr_1.25fr]">
+            <div className="grid gap-6">
+              {officeList.map((office) => (
+                <OfficeCard key={office.id} office={office} compact />
+              ))}
+            </div>
+            <div className="card p-6 sm:p-9 lg:sticky lg:top-38">
+              <h3 className="t-2 mb-6">Send us a message</h3>
+              <EnquiryForm kind="contact" services={serviceOptions} />
+            </div>
           </div>
         </div>
       </section>
+
+      <Closing />
     </>
   );
 }

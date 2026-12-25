@@ -1,8 +1,8 @@
 import { EnquiryForm } from "@/components/enquiry-form";
-import { PageHero } from "@/components/page-hero";
+import { WhatsAppIcon } from "@/components/icons";
+import { CheckList, PageHero } from "@/components/ui";
 import { serviceOptions } from "@/content/services";
 import { officeList, telHref, whatsappHref } from "@/content/site";
-import hero from "@/images/general/reverse-engineering.jpg";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
@@ -25,46 +25,33 @@ export default function QuotePage() {
         eyebrow="Quotations"
         title="Request a quotation"
         intro="Describe the work and attach any drawings or photographs. The office you choose will reply to you directly."
-        image={hero}
-        small
       />
-      <section className="bg-ivory">
-        <div className="wrap grid gap-x-20 gap-y-16 py-16 lg:grid-cols-12 lg:py-28">
-          <div className="bg-white p-6 sm:p-12 lg:col-span-8">
-            <EnquiryForm kind="quote" services={serviceOptions} />
-          </div>
-          <aside className="grid content-start gap-14 lg:sticky lg:top-32 lg:col-span-4 lg:self-start">
-            <div>
-              <h2 className="t-3">What helps us quote</h2>
-              <ul className="mt-5 border-t border-line">
-                {helpful.map((h) => (
-                  <li key={h} className="border-b border-line py-3">
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2 className="t-3">Prefer to talk it through?</h2>
-              <div className="mt-5 grid gap-7">
-                {officeList.map((office) => (
-                  <div key={office.id}>
-                    <p className="label text-body!">{office.city}</p>
-                    <a
-                      href={telHref(office)}
-                      className="block font-serif text-[2rem] leading-tight whitespace-nowrap text-ink lining-nums transition-colors hover:text-accent"
-                    >
-                      {office.phone}
-                    </a>
-                    <a href={whatsappHref(office)} target="_blank" rel="noopener noreferrer" className="link mt-3">
-                      WhatsApp {office.city}
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </aside>
+      <section className="wrap grid items-start gap-6 py-16 sm:py-20 lg:grid-cols-[1.8fr_1fr]">
+        <div className="card p-6 sm:p-9">
+          <EnquiryForm kind="quote" services={serviceOptions} />
         </div>
+        <aside className="grid gap-6 lg:sticky lg:top-38">
+          <div className="on-dark rounded-2xl bg-navy-800 p-7">
+            <h2 className="t-3 mb-5">What helps us quote</h2>
+            <CheckList items={helpful} className="[&_svg]:text-accent" />
+          </div>
+          <div className="card p-7">
+            <h2 className="t-3">Prefer to talk it through?</h2>
+            <div className="mt-5 grid gap-6">
+              {officeList.map((office) => (
+                <div key={office.id}>
+                  <p className="note">{office.city}</p>
+                  <a href={telHref(office)} className="text-xl font-extrabold text-ink transition-colors hover:text-accent">
+                    {office.phone}
+                  </a>
+                  <a href={whatsappHref(office)} target="_blank" rel="noopener noreferrer" className="btn btn-outline mt-3 w-full">
+                    <WhatsAppIcon className="text-whatsapp" /> WhatsApp {office.city}
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </aside>
       </section>
     </>
   );

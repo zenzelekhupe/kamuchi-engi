@@ -3,6 +3,11 @@ import { expect, test } from "@playwright/test";
 const pages = [
   "/", "/about", "/services", "/industrial-cleaning", "/industries", "/projects",
   "/health-safety", "/contact", "/request-a-quote", "/privacy",
+  ...[
+    "air-conditioning-refrigeration", "industrial-plant-maintenance", "conveyor-maintenance-cleaning",
+    "packaging-engineering", "metal-fabrication", "reverse-engineering", "plant-maintenance-automation",
+    "industrial-spare-parts",
+  ].map((id) => `/services/${id}`),
 ];
 
 for (const path of pages) {
@@ -96,7 +101,7 @@ test("gallery filters, opens and steps through images", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();
 
-  await page.goto("/services");
+  await page.goto("/services/reverse-engineering");
   await page.getByRole("link", { name: "See the engineering components in our gallery" }).click();
   await expect(page).toHaveURL("/projects#engineering-components");
   await expect(tiles).toHaveCount(13);

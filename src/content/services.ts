@@ -1,9 +1,9 @@
+import { Cog, Cpu, DraftingCompass, Factory, Flame, Milk, Nut, Snowflake, Zap, type LucideIcon } from "lucide-react";
 import type { StaticImageData } from "next/image";
 import airConditioning from "@/images/general/air-conditioning.jpg";
 import automation from "@/images/general/automation.jpg";
 import conveyor from "@/images/general/conveyor.jpg";
 import fabrication from "@/images/general/fabrication.jpg";
-import mechanicalElectrical from "@/images/general/mechanical-electrical.jpg";
 import packaging from "@/images/general/packaging.jpg";
 import plantMaintenance from "@/images/general/plant-maintenance.jpg";
 import reverseEngineering from "@/images/general/reverse-engineering.jpg";
@@ -11,6 +11,7 @@ import spareParts from "@/images/general/spare-parts.jpg";
 
 export type Service = {
   id: string;
+  icon: LucideIcon;
   title: string;
   offer: string;
   includes: string[];
@@ -24,6 +25,7 @@ export type Service = {
 export const services: Service[] = [
   {
     id: "air-conditioning-refrigeration",
+    icon: Snowflake,
     title: "Air conditioning and refrigeration",
     offer:
       "We install, service and repair air conditioning, heating, ventilation and refrigeration equipment in offices, hotels, hospitals, homes and industrial plants. Chiller maintenance covers small to medium applications.",
@@ -49,6 +51,7 @@ export const services: Service[] = [
   },
   {
     id: "industrial-plant-maintenance",
+    icon: Factory,
     title: "Industrial plant maintenance",
     offer:
       "We maintain production equipment on a planned schedule and clean it as we go. Cleaning exposes worn parts, so faults are found and reported while there is still time to plan the repair.",
@@ -77,6 +80,7 @@ export const services: Service[] = [
   },
   {
     id: "conveyor-maintenance-cleaning",
+    icon: Cog,
     title: "Conveyor maintenance and cleaning",
     offer:
       "We clean and maintain bottle conveyors from the frames and legs up to the chain, and supply the wearing parts that keep them moving.",
@@ -103,6 +107,7 @@ export const services: Service[] = [
   },
   {
     id: "packaging-engineering",
+    icon: Milk,
     title: "Packaging engineering solutions",
     offer:
       "We look after packaging and bottling machinery with visual checks, cleanliness checks and general line maintenance. We look for obvious wear, damage or unusual behaviour, and make sure safety guards and covers are in place.",
@@ -128,6 +133,7 @@ export const services: Service[] = [
   },
   {
     id: "metal-fabrication",
+    icon: Flame,
     title: "Metal fabrication",
     offer:
       "We fabricate in mild steel and stainless steel for production environments, with conveyor stands and frames as a core line of work.",
@@ -153,6 +159,7 @@ export const services: Service[] = [
   },
   {
     id: "reverse-engineering",
+    icon: DraftingCompass,
     title: "Reverse engineering",
     offer:
       "We reproduce wearing components for bottling and packaging machinery, working from the existing part.",
@@ -180,6 +187,7 @@ export const services: Service[] = [
   },
   {
     id: "plant-maintenance-automation",
+    icon: Cpu,
     title: "Plant maintenance and automation",
     offer:
       "Our plant maintenance works cover the electrical, mechanical and control side of production equipment, including electrical repairs, renovations and new installations.",
@@ -204,6 +212,7 @@ export const services: Service[] = [
   },
   {
     id: "industrial-spare-parts",
+    icon: Nut,
     title: "Industrial spare parts",
     offer:
       "We supply SPX replacement parts, conveyor components and other industrial replacement parts, and can advise on what needs replacing when we maintain your equipment.",
@@ -227,25 +236,19 @@ export const services: Service[] = [
   },
 ];
 
+export const serviceHref = (id: string) => `/services/${id}`;
+
 export type ServiceCard = {
   title: string;
   text: string;
   href: string;
-  image: StaticImageData;
-  alt: string;
+  icon: LucideIcon;
 };
 
 const card = (id: string, text: string, overrides: Partial<ServiceCard> = {}): ServiceCard => {
   const service = services.find((s) => s.id === id);
   if (!service) throw new Error(`Unknown service: ${id}`);
-  return {
-    title: service.title,
-    text,
-    href: `/services#${id}`,
-    image: service.image,
-    alt: service.alt,
-    ...overrides,
-  };
+  return { title: service.title, text, href: serviceHref(id), icon: service.icon, ...overrides };
 };
 
 /** The nine core services on the home page, in the order the company lists them. */
@@ -271,8 +274,7 @@ export const serviceCards: ServiceCard[] = [
     "Mechanical upkeep, electrical repairs, renovations and new installations.",
     {
       title: "Mechanical and electrical maintenance",
-      image: mechanicalElectrical,
-      alt: "Gloved technician testing contactors in an electrical panel",
+      icon: Zap,
     },
   ),
   card("metal-fabrication", "Mild and stainless steel work, including conveyor stands and frames."),

@@ -1,14 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
-import { Curtain } from "@/components/curtain";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { WhatsAppLauncher } from "@/components/whatsapp-launcher";
 import { email, officeList, siteName, siteUrl } from "@/content/site";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], style: ["normal", "italic"] });
-const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -17,7 +15,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { themeColor: "#111215" };
+export const viewport: Viewport = { themeColor: "#0c2247" };
 
 const organisation = {
   "@context": "https://schema.org",
@@ -51,7 +49,7 @@ const organisation = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-ZA" className={`${cormorant.variable} ${manrope.variable} antialiased`} data-scroll-behavior="smooth">
+    <html lang="en-ZA" className={`${jakarta.variable} antialiased`} data-scroll-behavior="smooth">
       <body className="font-sans">
         <a
           href="#main"
@@ -65,7 +63,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <WhatsAppLauncher />
-        <Curtain />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation).replace(/</g, "\\u003c") }}

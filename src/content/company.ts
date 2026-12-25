@@ -1,3 +1,24 @@
+import {
+  Award,
+  BadgeCheck,
+  BellRing,
+  ClipboardList,
+  Clock,
+  Coins,
+  Droplets,
+  Eye,
+  Gauge,
+  GraduationCap,
+  Handshake,
+  HardHat,
+  RefreshCw,
+  ScanSearch,
+  Search,
+  ShieldCheck,
+  SprayCan,
+  TimerReset,
+  Wrench,
+} from "lucide-react";
 import type { StaticImageData } from "next/image";
 import bottling from "@/images/general/bottling.jpg";
 import commercialProperty from "@/images/general/commercial-property.jpg";
@@ -11,34 +32,42 @@ import manufacturing from "@/images/general/manufacturing.jpg";
 export const benefits = [
   {
     title: "Reduced production downtime",
+    icon: TimerReset,
     text: "Clean machines run with fewer stoppages, and probable causes are easier to find and fix.",
   },
   {
     title: "Improved equipment lifespan",
+    icon: Wrench,
     text: "Planned preventive maintenance avoids expensive repairs caused by neglect.",
   },
   {
     title: "Improved plant hygiene",
+    icon: Droplets,
     text: "Scheduled cleaning deals with dust and moisture before they build up on equipment.",
   },
   {
     title: "Reduced maintenance costs",
+    icon: Coins,
     text: "Dirt forms a paste that wears moving parts. Remove it and you use fewer spares.",
   },
   {
     title: "Early warning of equipment failures",
+    icon: BellRing,
     text: "Cleaning exposes worn parts, so we report potential failures before they happen.",
   },
   {
     title: "Improved production efficiency",
+    icon: Gauge,
     text: "Your team concentrates on production while we look after the machines.",
   },
   {
     title: "Professional health and safety practices",
+    icon: HardHat,
     text: "Safety officers work alongside experienced machine specialists on the plant floor.",
   },
   {
     title: "24-hour service commitment",
+    icon: Clock,
     text: "Our values commit us to a 24-hour service with a guaranteed response time.",
   },
 ];
@@ -54,14 +83,14 @@ export type Industry = {
 };
 
 const link = {
-  ac: { label: "Air conditioning and refrigeration", href: "/services#air-conditioning-refrigeration" },
-  plant: { label: "Plant maintenance", href: "/services#industrial-plant-maintenance" },
-  conveyor: { label: "Conveyor maintenance", href: "/services#conveyor-maintenance-cleaning" },
-  packaging: { label: "Packaging engineering", href: "/services#packaging-engineering" },
-  auto: { label: "Electrical and automation", href: "/services#plant-maintenance-automation" },
-  fab: { label: "Metal fabrication", href: "/services#metal-fabrication" },
-  reverse: { label: "Reverse engineering", href: "/services#reverse-engineering" },
-  spares: { label: "Spare parts", href: "/services#industrial-spare-parts" },
+  ac: { label: "Air conditioning and refrigeration", href: "/services/air-conditioning-refrigeration" },
+  plant: { label: "Plant maintenance", href: "/services/industrial-plant-maintenance" },
+  conveyor: { label: "Conveyor maintenance", href: "/services/conveyor-maintenance-cleaning" },
+  packaging: { label: "Packaging engineering", href: "/services/packaging-engineering" },
+  auto: { label: "Electrical and automation", href: "/services/plant-maintenance-automation" },
+  fab: { label: "Metal fabrication", href: "/services/metal-fabrication" },
+  reverse: { label: "Reverse engineering", href: "/services/reverse-engineering" },
+  spares: { label: "Spare parts", href: "/services/industrial-spare-parts" },
   cleaning: { label: "Industrial cleaning", href: "/industrial-cleaning" },
 };
 
@@ -168,41 +197,48 @@ export const mission = [
 ];
 
 export const values = [
-  { title: "Passion for excellence", text: "We take pride in work that is done properly." },
-  { title: "Honesty and transparency", text: "We do business openly and report what we find." },
-  { title: "Strong client relationships", text: "We take a keen interest in what each client needs." },
-  { title: "Employee development", text: "We help our people reach their potential and improve their standard of living." },
-  { title: "Quality service delivery", text: "We commit to a 24-hour service with a guaranteed response time." },
-  { title: "Professionalism and accountability", text: "Everyone on the team answers for safety and for the standard of the work." },
+  { title: "Passion for excellence", icon: Award, text: "We take pride in work that is done properly." },
+  { title: "Honesty and transparency", icon: Eye, text: "We do business openly and report what we find." },
+  { title: "Strong client relationships", icon: Handshake, text: "We take a keen interest in what each client needs." },
+  { title: "Employee development", icon: GraduationCap, text: "We help our people reach their potential and improve their standard of living." },
+  { title: "Quality service delivery", icon: BadgeCheck, text: "We commit to a 24-hour service with a guaranteed response time." },
+  { title: "Professionalism and accountability", icon: ShieldCheck, text: "Everyone on the team answers for safety and for the standard of the work." },
 ];
 
 export const cleaningSteps = [
   {
     title: "Inspect",
+    icon: Search,
     text: "We check machinery and production equipment for obvious wear, damage or unusual behaviour, and confirm that safety guards and covers are in place.",
   },
   {
     title: "Identify",
+    icon: ScanSearch,
     text: "We identify dirt, contamination and potential failures, and trace where the contamination comes from.",
   },
   {
     title: "Clean",
+    icon: SprayCan,
     text: "We clean conveyors and production machinery, from frames and legs to bottle washers and motors.",
   },
   {
     title: "Expose",
+    icon: Eye,
     text: "With the dirt gone, worn components and possible breakdown risks are visible.",
   },
   {
     title: "Repair",
+    icon: Wrench,
     text: "We carry out minor repairs where appropriate.",
   },
   {
     title: "Report",
+    icon: ClipboardList,
     text: "We compile an actionable maintenance list for your engineering department to schedule.",
   },
   {
     title: "Sustain",
+    icon: RefreshCw,
     text: "We support scheduled maintenance so equipment stays clean and becomes more reliable.",
   },
 ];
