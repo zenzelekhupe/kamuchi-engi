@@ -70,11 +70,11 @@ export function whatsappHref(
 
 export const mainNav = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
+  { label: "About us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
   { label: "Projects", href: "/projects" },
-  { label: "Health & Safety", href: "/health-safety" },
+  { label: "Health & safety", href: "/health-safety" },
   { label: "Contact", href: "/contact" },
 ];
 

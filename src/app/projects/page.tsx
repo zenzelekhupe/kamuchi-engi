@@ -1,8 +1,6 @@
-import { CtaBand } from "@/components/cta-band";
+import { Closing } from "@/components/closing";
 import { Gallery } from "@/components/gallery";
-import { PageHero } from "@/components/page-hero";
-import { references } from "@/content/company";
-import conveyorWide from "@/images/site/conveyor-frame-wide.jpg";
+import { ReferenceWall } from "@/components/reference-wall";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
@@ -14,36 +12,24 @@ export const metadata = pageMetadata(
 export default function ProjectsPage() {
   return (
     <>
-      <PageHero
-        title="Projects and gallery"
-        image={conveyorWide}
-        alt="Conveyor frame and supports on a bottling line"
-        position="50% 50%"
-      >
-        <p>
-          Cleaning, conveyor and maintenance work on the plant floor, with the equipment and components we
-          supply and look after.
+      <section className="sheet pt-14 lg:pt-24">
+        <h1 className="t-hero lg:[grid-column:c_1/c_8]">Projects and gallery</h1>
+        <p className="prose mt-6 lg:mt-0 lg:self-end lg:[grid-column:c_8/main-end]">
+          Cleaning, conveyor and maintenance work on the plant floor, with the equipment and components we supply
+          and look after. Every picture here comes from the Kamuchi company profile.
         </p>
-      </PageHero>
-      <Gallery />
-      <section className="bg-mist">
-        <div className="wrap py-20">
-          <h2 className="h-section">Company references</h2>
-          <p className="mt-4 max-w-2xl">
-            Selected references from our company profile. They are listed separately because the photographs
-            above are not linked to a named client.
-          </p>
-          <ul className="mt-8 grid gap-x-10 border-t-4 border-ink sm:grid-cols-2 lg:grid-cols-3">
-            {references.map((r) => (
-              <li key={r.name} className="border-b border-line py-3 leading-snug">
-                <span className="font-semibold text-ink">{r.name}</span>
-                {r.place && <span>, {r.place}</span>}
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
-      <CtaBand />
+      <Gallery />
+      <section className="sheet bg-concrete py-20 lg:py-32">
+        <div className="lg:[grid-column:c_1/c_4]">
+          <h2 className="t-3">Company references</h2>
+          <p className="prose mt-3">
+            Listed separately, because the photographs above are not linked to a named client.
+          </p>
+        </div>
+        <ReferenceWall className="mt-8 lg:mt-0 lg:[grid-column:c_4/main-end]" />
+      </section>
+      <Closing />
     </>
   );
 }

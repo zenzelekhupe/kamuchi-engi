@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Mona_Sans, Source_Serif_4 } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { WhatsAppLauncher } from "@/components/whatsapp-launcher";
 import { email, officeList, siteName, siteUrl } from "@/content/site";
 import "./globals.css";
 
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
+const mona = Mona_Sans({ variable: "--font-mona", subsets: ["latin"], axes: ["wdth"] });
+const sourceSerif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin"], axes: ["opsz"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { themeColor: "#202329" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 const organisation = {
   "@context": "https://schema.org",
@@ -49,7 +50,7 @@ const organisation = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-ZA" className={`${archivo.variable} antialiased`} data-scroll-behavior="smooth">
+    <html lang="en-ZA" className={`${mona.variable} ${sourceSerif.variable} antialiased`} data-scroll-behavior="smooth">
       <body className="font-sans">
         <a
           href="#main"

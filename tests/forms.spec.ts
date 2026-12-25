@@ -41,7 +41,7 @@ test("contact form delivers the enquiry", async ({ page, request }, info) => {
   const email = `contact-${info.project.name}@example.test`;
   await page.goto("/contact");
   await fillContact(page, email);
-  await page.getByLabel("Service required").selectOption("Industrial Cleaning");
+  await page.getByLabel("Service required").selectOption("Industrial cleaning");
   await page.getByLabel("Message").fill("Please call about cleaning our bottle washer.");
   await page.getByRole("checkbox").check();
   await page.waitForTimeout(3000); // The API ignores forms completed faster than a person could.
@@ -58,7 +58,7 @@ test("contact form delivers the enquiry", async ({ page, request }, info) => {
 test("quotation form delivers the request with attachments", async ({ page, request }, info) => {
   const email = `quote-${info.project.name}@example.test`;
   await page.goto("/request-a-quote");
-  await page.getByLabel("Service required").selectOption("Reverse Engineering");
+  await page.getByLabel("Service required").selectOption("Reverse engineering");
   await page.getByLabel("Your engineering requirements").fill("Twenty bottle pads matched to the attached sample.");
   const picker = page.getByLabel(/Documents or equipment photographs/);
   await picker.setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("x") });
@@ -84,7 +84,7 @@ test("quotation form delivers the request with attachments", async ({ page, requ
 test("without a mailbox, the form offers WhatsApp and email instead", async ({ page }) => {
   await page.goto("http://localhost:3204/contact");
   await fillContact(page, "fallback@example.test");
-  await page.getByLabel("Service required").selectOption("Metal Fabrication");
+  await page.getByLabel("Service required").selectOption("Metal fabrication");
   await page.getByLabel("Message").fill("Two stainless conveyor stands, please.");
   await page.getByRole("checkbox").check();
   await page.waitForTimeout(3000);
@@ -99,7 +99,7 @@ test("without a mailbox, the form offers WhatsApp and email instead", async ({ p
 test.describe("API", () => {
   const valid = {
     kind: "contact", name: "Test Visitor", company: "", email: "api@example.test", phone: "+27 82 000 0000",
-    country: "South Africa", service: "Metal Fabrication", message: "Two conveyor stands, please.",
+    country: "South Africa", service: "Metal fabrication", message: "Two conveyor stands, please.",
     consent: "yes", elapsed: "9000",
   };
   const origin = { origin: "http://localhost:3201" };

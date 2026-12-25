@@ -30,23 +30,6 @@ export const MailIcon = (p: IconProps) => (
     <path d="M3 5h18v14H3zM3.5 6l8.5 7 8.5-7" />
   </Stroke>
 );
-export const PinIcon = (p: IconProps) => (
-  <Stroke {...p}>
-    <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21Z" />
-    <circle cx="12" cy="9.5" r="2.3" />
-  </Stroke>
-);
-export const GlobeIcon = (p: IconProps) => (
-  <Stroke {...p}>
-    <circle cx="12" cy="12" r="9" />
-    <path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" />
-  </Stroke>
-);
-export const MenuIcon = (p: IconProps) => (
-  <Stroke {...p}>
-    <path d="M3 6h18M3 12h18M3 18h18" />
-  </Stroke>
-);
 export const CloseIcon = (p: IconProps) => (
   <Stroke {...p}>
     <path d="m5 5 14 14M19 5 5 19" />

@@ -23,11 +23,11 @@ for (const path of pages) {
     // No sideways scrolling.
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
-    // Every image loads and has an alt attribute.
-    for (const img of await page.locator("main img, footer img").all()) {
+    // Every image shown at this width loads, and all of them have an alt attribute.
+    await expect(page.locator("img:not([alt])")).toHaveCount(0);
+    for (const img of await page.locator("main img, footer img").filter({ visible: true }).all()) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
-      expect(await img.getAttribute("alt")).not.toBeNull();
     }
 
     // Every internal link resolves, including its #section.
@@ -69,8 +69,8 @@ test("each office shows its own details", async ({ page }) => {
 test("navigation reaches every page", async ({ page, isMobile }) => {
   await page.goto("/");
   for (const [label, path] of [
-    ["About Us", "/about"], ["Services", "/services"], ["Industries", "/industries"], ["Projects", "/projects"],
-    ["Health & Safety", "/health-safety"], ["Contact", "/contact"], ["Home", "/"],
+    ["About us", "/about"], ["Services", "/services"], ["Industries", "/industries"], ["Projects", "/projects"],
+    ["Health & safety", "/health-safety"], ["Contact", "/contact"], ["Home", "/"],
   ]) {
     if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
     const nav = page.getByRole("navigation", { name: isMobile ? "Mobile" : "Main" });

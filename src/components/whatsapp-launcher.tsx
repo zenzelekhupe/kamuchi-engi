@@ -10,14 +10,14 @@ export function WhatsAppLauncher() {
         type="button"
         popoverTarget="whatsapp-offices"
         aria-label="Chat on WhatsApp"
-        className="fixed right-4 bottom-4 z-30 grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-[0_6px_20px_rgb(20_23_28/0.35)] transition-colors hover:bg-[#075c31] sm:right-6 sm:bottom-6"
+        className="fixed right-0 bottom-0 z-30 grid size-14 place-items-center bg-whatsapp text-white transition-colors hover:bg-[#075c31]"
       >
         <WhatsAppIcon width={28} height={28} />
       </button>
       <div
         id="whatsapp-offices"
         popover="auto"
-        className="chat inset-auto right-4 bottom-[5.5rem] m-0 w-[min(20rem,calc(100vw-2rem))] border border-line bg-white p-5 shadow-[0_16px_48px_rgb(20_23_28/0.28)] sm:right-6 sm:bottom-24"
+        className="chat inset-auto right-0 bottom-14 m-0 w-[min(20rem,calc(100vw-2rem))] border border-ink bg-white p-5"
       >
         <p className="font-semibold text-ink">Which office would you like to message?</p>
         <ul className="mt-3 grid gap-2">
@@ -27,7 +27,7 @@ export function WhatsAppLauncher() {
                 href={whatsappHref(office)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 border border-line px-4 py-3 leading-snug text-ink transition-colors hover:border-whatsapp hover:bg-mist"
+                className="flex items-center gap-3 border border-line px-4 py-3 leading-snug text-ink transition-colors hover:border-whatsapp hover:bg-concrete"
               >
                 <Flag code={office.countryCode} className="h-5 w-[1.9rem]" />
                 <span>

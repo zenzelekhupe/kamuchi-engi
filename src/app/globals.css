@@ -1,17 +1,28 @@
 @import "tailwindcss";
 
+/*
+ * Design notes
+ * - Photographs from the Kamuchi profile stay in colour. Illustration photographs are
+ *   toned to one monochrome set, so the red floors and blue overalls carry the brand.
+ * - Mona Sans, slightly condensed like the logo, sets headings and interface text.
+ *   Source Serif 4 sets everything that is read as prose.
+ * - `.sheet` is the page grid: 12 columns between gutters, with named lines so that
+ *   photographs can run to either edge of the screen.
+ */
+
 @theme inline {
-  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-mona), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
 
   --color-blue: #2d66ab;
   --color-blue-deep: #1f4b82;
-  --color-blue-tint: #e6eef7;
+  --color-navy: #13233c;
   --color-red: #d11a1f;
   --color-red-deep: #a81216;
-  --color-ink: #202329;
-  --color-body: #4a505b;
-  --color-mist: #eff2f5;
-  --color-line: #d5dbe2;
+  --color-ink: #14181f;
+  --color-body: #3f4651;
+  --color-concrete: #e9ebec;
+  --color-line: #cbd0d6;
   --color-whatsapp: #0b7a42;
 
   --breakpoint-xs: 26rem;
@@ -20,23 +31,24 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 8rem;
+    scroll-padding-top: 7rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     background: #fff;
     color: var(--color-body);
+    font-family: var(--font-sans);
     font-size: 1.0625rem;
-    line-height: 1.65;
+    line-height: 1.55;
   }
 
   h1,
   h2,
   h3 {
     color: var(--color-ink);
-    font-stretch: 112%;
-    font-weight: 700;
+    font-stretch: 90%;
+    font-weight: 600;
     text-wrap: balance;
   }
 
@@ -50,7 +62,7 @@
   }
 
   ::selection {
-    background: var(--color-blue);
+    background: var(--color-red);
     color: #fff;
   }
 
@@ -61,45 +73,75 @@
 
 @layer components {
   .wrap {
+    --gutter: clamp(1.25rem, 4.4vw, 4rem);
     width: 100%;
-    max-width: 80rem;
+    max-width: 96.02rem;
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: var(--gutter);
   }
 
-  .h-display {
-    font-size: clamp(2.05rem, 1.2rem + 3.3vw, 4.15rem);
-    line-height: 1.04;
-    letter-spacing: -0.025em;
+  .sheet {
+    --gutter: clamp(1.25rem, 4.4vw, 4rem);
+    display: grid;
+    grid-template-columns: [full-start] var(--gutter) [main-start] minmax(0, 1fr) [main-end] var(--gutter) [full-end];
+  }
+  .sheet > * {
+    grid-column: main;
+  }
+  @media (min-width: 64rem) {
+    .sheet {
+      --gap: 1.5rem;
+      column-gap: var(--gap);
+      grid-template-columns:
+        [full-start] minmax(calc(var(--gutter) - var(--gap)), 1fr)
+        [main-start] repeat(12, [c] minmax(0, 5.96rem))
+        [main-end] minmax(calc(var(--gutter) - var(--gap)), 1fr) [full-end];
+    }
+  }
+  .sheet > :is(.bleed, .absolute, img[data-nimg="fill"]) {
+    grid-column: full;
   }
 
-  .h-page {
-    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.35rem);
-    line-height: 1.07;
-    letter-spacing: -0.022em;
+  .t-hero {
+    font-size: clamp(2.3rem, 1rem + 4vw, 5.1rem);
+    line-height: 0.98;
+    letter-spacing: -0.026em;
+  }
+  .t-1 {
+    font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.024em;
+  }
+  .t-2 {
+    font-size: clamp(1.85rem, 1.3rem + 2vw, 3.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.019em;
+  }
+  .t-3 {
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
   }
 
-  .h-section {
-    font-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.5rem);
-    line-height: 1.13;
-    letter-spacing: -0.018em;
+  .prose-lead {
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 1.12rem + 0.6vw, 1.6rem);
+    line-height: 1.42;
+    letter-spacing: -0.006em;
   }
-
-  .h-sub {
-    font-size: 1.2rem;
-    line-height: 1.3;
-    letter-spacing: -0.008em;
+  .prose {
+    font-family: var(--font-serif);
+    font-size: clamp(1.09rem, 1.05rem + 0.16vw, 1.17rem);
+    line-height: 1.58;
   }
-
-  .lead {
-    font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.28rem);
-    line-height: 1.6;
+  .note {
+    font-size: 0.95rem;
+    line-height: 1.4;
   }
 
   .on-dark :is(h1, h2, h3) {
     color: #fff;
   }
-
   .on-dark :focus-visible {
     outline-color: #fff;
   }
@@ -109,11 +151,10 @@
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    min-height: 3.125rem;
-    padding: 0.7rem 1.5rem;
-    border: 2px solid transparent;
-    border-radius: 2px;
-    font-weight: 650;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.6rem;
+    border: 1px solid transparent;
+    font-weight: 600;
     line-height: 1.2;
     text-align: center;
     transition:
@@ -152,7 +193,7 @@
     color: var(--color-ink);
   }
   .btn-light:hover {
-    background: var(--color-blue-tint);
+    background: var(--color-concrete);
   }
 
   .btn-ghost {
@@ -173,44 +214,25 @@
     background: #075c31;
   }
 
+  /* Text link. The rule redraws from the left when pointed at. */
+  .link,
+  .link-light {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+    padding-bottom: 0.12em;
+    font-weight: 600;
+  }
   .link {
     color: var(--color-blue);
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
+  }
+  .link-light {
+    color: #fff;
+  }
+  :is(.link, .link-light):hover,
+  .group:hover .link-group {
+    animation: redraw 420ms cubic-bezier(0.3, 0.7, 0.2, 1);
   }
   .link:hover {
     color: var(--color-red);
-    text-decoration-thickness: 2px;
-  }
-
-  /* The 45-degree cut from the company profile cover, used on photographs. */
-  .cut {
-    --cut: 3.5rem;
-    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
-  }
-  .cut-sm {
-    --cut: 1.75rem;
-  }
-  .cut-bl {
-    --cut: 3.5rem;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
-  }
-
-  .ticks li {
-    position: relative;
-    padding-left: 1.5rem;
-  }
-  .ticks li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 0.6rem;
-    height: 0.6rem;
-    background: var(--color-red);
-    clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%, 45% 50%);
   }
 
   .field {
@@ -218,7 +240,6 @@
     min-height: 3.125rem;
     padding: 0.7rem 0.9rem;
     border: 1px solid #8b94a1;
-    border-radius: 2px;
     background: #fff;
     color: var(--color-ink);
     line-height: 1.4;
@@ -246,14 +267,14 @@
 
 /* Dialogs and popovers: open and close in the direction they come from. */
 dialog.drawer {
-  transform: translateX(100%);
+  clip-path: inset(0 0 100% 0);
   transition:
-    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    overlay 240ms allow-discrete,
-    display 240ms allow-discrete;
+    clip-path 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay 320ms allow-discrete,
+    display 320ms allow-discrete;
 }
 dialog.drawer[open] {
-  transform: none;
+  clip-path: inset(0);
 }
 dialog.lightbox {
   opacity: 0;
@@ -280,7 +301,7 @@ dialog.lightbox[open] {
 }
 @starting-style {
   dialog.drawer[open] {
-    transform: translateX(100%);
+    clip-path: inset(0 0 100% 0);
   }
   dialog.lightbox[open] {
     opacity: 0;
@@ -297,14 +318,29 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 
-/* One entrance on the home page: the photograph settles behind the headline. */
-@keyframes settle {
+@keyframes redraw {
   from {
-    transform: scale(1.06);
+    background-size: 0 1.5px;
   }
 }
-.settle {
-  animation: settle 1.4s cubic-bezier(0.16, 0.8, 0.3, 1);
+
+/* Main photographs uncover as they scroll in. Browsers without scroll timelines show them at once. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: uncover linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 65%;
+    }
+    @keyframes uncover {
+      from {
+        clip-path: inset(18% 0 0 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -10,8 +10,8 @@ export const metadata = pageMetadata(
 export default function PrivacyPage() {
   return (
     <article className="wrap py-14 lg:py-20 [&_h2]:mt-11 [&_h2]:text-[1.45rem] [&_li]:mt-2 [&_p]:mt-4 [&>*]:max-w-3xl">
-      <h1 className="h-page">Privacy policy</h1>
-      <p className="lead">
+      <h1 className="t-1">Privacy policy</h1>
+      <p className="prose-lead">
         This policy explains what happens to the personal information you send us through this website. It is
         written with South Africa&apos;s Protection of Personal Information Act (POPIA) and Zambia&apos;s Data
         Protection Act in mind.
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2>What we collect</h2>
-      <ul className="ticks">
+      <ul className="list-disc pl-5 marker:text-red">
         <li>Your name, company name, email address, phone number and country</li>
         <li>The service you need and the message you write</li>
         <li>Documents or photographs you choose to attach to a quotation request</li>
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
         </a>{" "}
         or call us:
       </p>
-      <ul className="ticks">
+      <ul className="list-disc pl-5 marker:text-red">
         {officeList.map((office) => (
           <li key={office.id}>
             {office.city}:{" "}

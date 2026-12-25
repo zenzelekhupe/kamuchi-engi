@@ -172,7 +172,7 @@ export function EnquiryForm({ kind, services }: { kind: EnquiryKind; services: s
 
   if (status === "sent" && draft) {
     return (
-      <div ref={result} tabIndex={-1} role="status" className="border-l-4 border-whatsapp bg-mist p-7 outline-none sm:p-9">
+      <div ref={result} tabIndex={-1} role="status" className="border-l-4 border-whatsapp bg-concrete p-7 outline-none sm:p-9">
         <h3 className="text-2xl">{quote ? "Quotation request sent" : "Enquiry sent"}</h3>
         <p className="mt-3">
           Thank you, {draft.name}. Our {offices[draft.office].city} office will reply to{" "}
@@ -257,7 +257,7 @@ export function EnquiryForm({ kind, services }: { kind: EnquiryKind; services: s
     <form ref={form} onSubmit={submit} noValidate className="grid gap-6">
       {quote ? (
         <>
-          <h2 className="text-[1.4rem]">What you need</h2>
+          <h2 className="t-2">What you need</h2>
           {serviceField}
           {messageField}
           <Field
@@ -281,7 +281,7 @@ export function EnquiryForm({ kind, services }: { kind: EnquiryKind; services: s
             {files.length > 0 && (
               <ul aria-label="Attached files" className="mt-3 grid gap-2">
                 {files.map((file, i) => (
-                  <li key={`${file.name}-${i}`} className="flex items-center gap-3 bg-mist pl-4">
+                  <li key={`${file.name}-${i}`} className="flex items-center gap-3 bg-concrete pl-4">
                     <FileIcon className="shrink-0 text-blue" />
                     <span className="min-w-0 flex-1 truncate text-ink">{file.name}</span>
                     <span className="shrink-0 text-[0.95rem]">{Math.max(1, Math.round(file.size / 1024))} KB</span>
@@ -307,7 +307,7 @@ export function EnquiryForm({ kind, services }: { kind: EnquiryKind; services: s
               {officeList.map((office, i) => (
                 <label
                   key={office.id}
-                  className="flex cursor-pointer items-center gap-3 border border-[#8b94a1] px-4 py-3.5 leading-snug hover:border-ink has-checked:border-blue has-checked:bg-blue-tint has-checked:shadow-[inset_0_0_0_1px_var(--color-blue)]"
+                  className="flex cursor-pointer items-center gap-3 border border-[#8b94a1] px-4 py-3.5 leading-snug hover:border-ink has-checked:border-blue has-checked:bg-blue/10 has-checked:shadow-[inset_0_0_0_1px_var(--color-blue)]"
                 >
                   <input
                     type="radio"
@@ -330,7 +330,7 @@ export function EnquiryForm({ kind, services }: { kind: EnquiryKind; services: s
               </p>
             )}
           </fieldset>
-          <h2 className="mt-4 border-t border-line pt-8 text-[1.4rem]">Your contact details</h2>
+          <h2 className="mt-4 border-t border-line pt-10 t-2">Your contact details</h2>
           {contactFields}
         </>
       ) : (
@@ -374,7 +374,7 @@ export function EnquiryForm({ kind, services }: { kind: EnquiryKind; services: s
       </div>
 
       {status === "failed" && draft && (
-        <div ref={result} tabIndex={-1} role="alert" className="border-l-4 border-red bg-mist p-6 outline-none">
+        <div ref={result} tabIndex={-1} role="alert" className="border-l-4 border-red bg-concrete p-6 outline-none">
           <p className="font-semibold text-ink">{failure}</p>
           <p className="mt-1">
             Your details are still in the form. You can also send them straight to our{" "}

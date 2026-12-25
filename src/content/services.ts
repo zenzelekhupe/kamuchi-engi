@@ -24,7 +24,7 @@ export type Service = {
 export const services: Service[] = [
   {
     id: "air-conditioning-refrigeration",
-    title: "Air Conditioning and Refrigeration",
+    title: "Air conditioning and refrigeration",
     offer:
       "We install, service and repair air conditioning, heating, ventilation and refrigeration equipment in offices, hotels, hospitals, homes and industrial plants. Chiller maintenance covers small to medium applications.",
     includes: [
@@ -49,7 +49,7 @@ export const services: Service[] = [
   },
   {
     id: "industrial-plant-maintenance",
-    title: "Industrial Plant Maintenance",
+    title: "Industrial plant maintenance",
     offer:
       "We maintain production equipment on a planned schedule and clean it as we go. Cleaning exposes worn parts, so faults are found and reported while there is still time to plan the repair.",
     includes: [
@@ -77,7 +77,7 @@ export const services: Service[] = [
   },
   {
     id: "conveyor-maintenance-cleaning",
-    title: "Conveyor Maintenance and Cleaning",
+    title: "Conveyor maintenance and cleaning",
     offer:
       "We clean and maintain bottle conveyors from the frames and legs up to the chain, and supply the wearing parts that keep them moving.",
     includes: [
@@ -103,7 +103,7 @@ export const services: Service[] = [
   },
   {
     id: "packaging-engineering",
-    title: "Packaging Engineering Solutions",
+    title: "Packaging engineering solutions",
     offer:
       "We look after packaging and bottling machinery with visual checks, cleanliness checks and general line maintenance. We look for obvious wear, damage or unusual behaviour, and make sure safety guards and covers are in place.",
     includes: [
@@ -128,7 +128,7 @@ export const services: Service[] = [
   },
   {
     id: "metal-fabrication",
-    title: "Metal Fabrication",
+    title: "Metal fabrication",
     offer:
       "We fabricate in mild steel and stainless steel for production environments, with conveyor stands and frames as a core line of work.",
     includes: [
@@ -153,7 +153,7 @@ export const services: Service[] = [
   },
   {
     id: "reverse-engineering",
-    title: "Reverse Engineering",
+    title: "Reverse engineering",
     offer:
       "We reproduce wearing components for bottling and packaging machinery, working from the existing part.",
     includes: [
@@ -180,7 +180,7 @@ export const services: Service[] = [
   },
   {
     id: "plant-maintenance-automation",
-    title: "Plant Maintenance and Automation",
+    title: "Plant maintenance and automation",
     offer:
       "Our plant maintenance works cover the electrical, mechanical and control side of production equipment, including electrical repairs, renovations and new installations.",
     includes: [
@@ -204,7 +204,7 @@ export const services: Service[] = [
   },
   {
     id: "industrial-spare-parts",
-    title: "Industrial Spare Parts",
+    title: "Industrial spare parts",
     offer:
       "We supply SPX replacement parts, conveyor components and other industrial replacement parts, and can advise on what needs replacing when we maintain your equipment.",
     includes: [
@@ -270,7 +270,7 @@ export const serviceCards: ServiceCard[] = [
     "plant-maintenance-automation",
     "Mechanical upkeep, electrical repairs, renovations and new installations.",
     {
-      title: "Mechanical and Electrical Maintenance",
+      title: "Mechanical and electrical maintenance",
       image: mechanicalElectrical,
       alt: "Gloved technician testing contactors in an electrical panel",
     },
@@ -278,15 +278,15 @@ export const serviceCards: ServiceCard[] = [
   card("metal-fabrication", "Mild and stainless steel work, including conveyor stands and frames."),
   card("reverse-engineering", "Bottle pads, lift cylinders, washer spares, bellows and bushes."),
   card("industrial-spare-parts", "SPX replacement parts and conveyor components.", {
-    title: "Industrial Spare Parts Supply",
+    title: "Industrial spare parts supply",
   }),
   card("plant-maintenance-automation", "Control systems and automation support for plant equipment.", {
-    title: "Control and Automation",
+    title: "Control and automation",
   }),
 ];
 
 export const serviceOptions = [
   ...new Set(serviceCards.map((s) => s.title)),
-  "Industrial Cleaning",
+  "Industrial cleaning",
   "Other or not sure",
 ];
