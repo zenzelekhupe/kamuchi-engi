@@ -1,6 +1,8 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { Closing } from "@/components/closing";
+import { PageHero } from "@/components/page-hero";
+import { SectionHead } from "@/components/section-head";
 import { cleaningSteps } from "@/content/company";
 import bottleWasher from "@/images/site/bottle-washer.jpg";
 import caseWasher from "@/images/site/case-washer.jpg";
@@ -17,18 +19,18 @@ export const metadata = pageMetadata(
   "How Kamuchi removes microbial, chemical and physical contamination from production machinery, and finds potential failures while the line runs.",
 );
 
-type Plate = { src: StaticImageData; alt: string; text: string; className: string; ratio: string };
+type Plate = { src: StaticImageData; alt: string; text: string; position?: string };
 
 const found: Plate[] = [
-  { src: caseWasher, alt: "Case washer with heavy dirt streaks down its panels", text: "A heavily contaminated case washer that was not working", className: "lg:[grid-column:full-start/c_6]", ratio: "aspect-[4/5] object-[50%_62%]" },
-  { src: motorSoot, alt: "Drive motor covered in thick black soot", text: "Soot on a motor, which can cause overheating and failure", className: "ml-[25%] lg:ml-0 lg:mt-40 lg:[grid-column:c_6/c_9]", ratio: "aspect-[3/4]" },
-  { src: conveyorSlime, alt: "Conveyor legs coated in slime above a wet red floor", text: "Slime on conveyor legs and frames", className: "mr-[25%] lg:mr-0 lg:[grid-column:c_9/main-end]", ratio: "aspect-[3/5] object-[50%_60%]" },
+  { src: caseWasher, alt: "Case washer with heavy dirt streaks down its panels", text: "A heavily contaminated case washer that was not working", position: "50% 62%" },
+  { src: motorSoot, alt: "Drive motor covered in thick black soot", text: "Soot on a motor, which can cause overheating and failure" },
+  { src: conveyorSlime, alt: "Conveyor legs coated in slime above a wet red floor", text: "Slime on conveyor legs and frames", position: "50% 60%" },
 ];
 
 const working: Plate[] = [
-  { src: conveyorScrub, alt: "Team scrubbing conveyor legs over a bucket of water", text: "Conveyor legs and supports being scrubbed", className: "mr-[25%] lg:mr-0 lg:row-start-1 lg:mt-56 lg:[grid-column:c_1/c_4]", ratio: "aspect-[3/4]" },
-  { src: conveyorTechnician, alt: "Technician in blue overalls cleaning a conveyor frame", text: "Bottle conveyor cleaning and maintenance at line 2", className: "ml-[25%] lg:row-start-1 lg:ml-0 lg:[grid-column:c_4/c_8]", ratio: "aspect-[3/4]" },
-  { src: bottleWasher, alt: "Hose laid out beside a bottle washer during cleaning", text: "Bottle washer cleaning in progress", className: "lg:row-start-1 lg:mt-24 lg:[grid-column:c_8/full-end]", ratio: "aspect-[5/6]" },
+  { src: conveyorScrub, alt: "Team scrubbing conveyor legs over a bucket of water", text: "Conveyor legs and supports being scrubbed" },
+  { src: conveyorTechnician, alt: "Technician in blue overalls cleaning a conveyor frame", text: "Bottle conveyor cleaning and maintenance at line 2" },
+  { src: bottleWasher, alt: "Hose laid out beside a bottle washer during cleaning", text: "Bottle washer cleaning in progress" },
 ];
 
 const benefits = [
@@ -41,108 +43,111 @@ const benefits = [
 ];
 
 function Plates({ plates }: { plates: Plate[] }) {
-  return plates.map((plate) => (
-    <figure key={plate.text} className={`mt-8 lg:mt-0 ${plate.className}`}>
-      <Image
-        src={plate.src}
-        alt={plate.alt}
-        sizes="(min-width: 1024px) 38vw, 92vw"
-        className={`reveal w-full object-cover ${plate.ratio}`}
-      />
-      <figcaption className={`note mt-3 max-w-xs ${plate.className.includes("full-start") ? "lg:ml-[clamp(1.25rem,4.4vw,4rem)]" : ""}`}>
-        {plate.text}
-      </figcaption>
-    </figure>
-  ));
+  return (
+    <div className="grid gap-x-7 gap-y-10 sm:grid-cols-3">
+      {plates.map((plate) => (
+        <figure key={plate.text}>
+          <Image
+            src={plate.src}
+            alt={plate.alt}
+            sizes="(min-width: 640px) 31vw, 92vw"
+            className="reveal aspect-[4/5] w-full object-cover"
+            style={{ objectPosition: plate.position }}
+          />
+          <figcaption className="note mt-4 border-t border-line pt-3">{plate.text}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
 }
 
 export default function IndustrialCleaningPage() {
   return (
     <>
-      <section className="on-dark sheet bg-red text-white">
-        <div className="pt-14 pb-12 lg:flex lg:min-h-[41rem] lg:flex-col lg:justify-between lg:py-24 lg:[grid-column:c_1/c_8]">
-          <h1 className="t-1">Industrial cleaning and maintenance</h1>
-          <div>
-            <p className="prose-lead mt-8 max-w-xl">
-              We take microbial, chemical and physical contamination off machinery, and find the failures hiding
-              underneath it.
+      <PageHero
+        eyebrow="Industrial cleaning"
+        title="Industrial cleaning and maintenance"
+        intro="We take microbial, chemical and physical contamination off machinery, and find the failures hiding underneath it."
+        image={conveyorSlime}
+        position="50% 58%"
+      >
+        <Link href="/request-a-quote?service=Industrial%20cleaning" className="btn btn-light">
+          Request a quotation
+        </Link>
+      </PageHero>
+
+      <section className="wrap grid gap-x-20 gap-y-14 py-24 lg:grid-cols-12 lg:items-center lg:py-36">
+        <div className="rise lg:col-span-7">
+          <p className="eyebrow mb-6">The principle</p>
+          <h2 className="t-1">People take a bath every day. Why should a production machine go without?</h2>
+          <div className="lead mt-9 grid max-w-2xl gap-5">
+            <p>
+              That question is the principle Kamuchi was built on. Dirt left on moving parts turns into a paste
+              that speeds up wear. On parts that stand still, it holds moisture and starts corrosion.
             </p>
-            <Link href="/request-a-quote" className="btn btn-light mt-8">
-              Request a quotation
-            </Link>
+            <p>
+              Plants that run around the clock often assume there is no time to clean. Our safety officers and
+              experienced machine specialists work on the floor together, so most machines can be cleaned while
+              production is running, with care for both the product and the people around it.
+            </p>
           </div>
         </div>
-        <div className="bleed relative h-[26rem] lg:h-auto lg:[grid-column:c_8/full-end]">
-          <Image
-            src={cleaningInPlace}
-            alt="Kamuchi technician in a hard hat cleaning between machines"
-            fill
-            preload
-            sizes="(min-width: 1024px) 44vw, 100vw"
-            className="object-cover object-[50%_35%]"
-          />
+        <Image
+          src={cleaningInPlace}
+          alt="Kamuchi technician in a hard hat cleaning between machines"
+          sizes="(min-width: 1024px) 38vw, 92vw"
+          className="reveal aspect-[4/5] w-full object-cover object-[50%_20%] lg:col-span-5"
+        />
+      </section>
+
+      <section className="bg-ivory">
+        <div className="wrap grid gap-24 py-24 lg:gap-32 lg:py-36">
+          <div>
+            <SectionHead eyebrow="Before" title="What we find" />
+            <Plates plates={found} />
+          </div>
+          <div>
+            <SectionHead eyebrow="In progress" title="Our team at work" />
+            <Plates plates={working} />
+          </div>
         </div>
       </section>
 
-      <section className="sheet py-24 lg:py-40">
-        <h2 className="t-1 lg:[grid-column:c_1/c_9]">
-          People take a bath every day. Why should a production machine go without?
-        </h2>
-        <div className="prose mt-10 grid gap-5 lg:mt-20 lg:[grid-column:c_6/c_12]">
-          <p>
-            That question is the principle Kamuchi was built on. Dirt left on moving parts turns into a paste
-            that speeds up wear. On parts that stand still, it holds moisture and starts corrosion.
-          </p>
-          <p>
-            Plants that run around the clock often assume there is no time to clean. Our safety officers and
-            experienced machine specialists work on the floor together, so most machines can be cleaned while
-            production is running, with care for both the product and the people around it.
-          </p>
-        </div>
-      </section>
-
-      <section className="sheet pb-24 lg:pb-32">
-        <h2 className="t-2 lg:mb-14 lg:[grid-column:c_1/c_9]">Before: what we find</h2>
-        <Plates plates={found} />
-      </section>
-      <section className="sheet pb-24 lg:pb-40">
-        <h2 className="t-2 lg:row-start-1 lg:[grid-column:c_1/c_4]">In progress: our team at work</h2>
-        <Plates plates={working} />
-      </section>
-
-      <section className="on-dark sheet bg-navy py-20 text-[#d8dfe8] lg:py-36">
-        <h2 className="t-1 lg:sticky lg:top-36 lg:self-start lg:[grid-column:c_1/c_6]">Seven steps, in this order</h2>
-        <ol className="mt-10 lg:mt-0 lg:[grid-column:c_6/main-end]">
-          {cleaningSteps.map((step, i) => (
-            <li
-              key={step.title}
-              className="grid grid-cols-[3.5rem_1fr] border-t border-white/25 py-6 last:border-b lg:grid-cols-[7rem_1fr] lg:py-8"
-            >
-              <span
-                aria-hidden="true"
-                className="text-[2.6rem] leading-[0.85] font-semibold text-white [font-stretch:80%] lg:text-[4.5rem]"
-              >
-                {i + 1}
-              </span>
-              <div>
-                <h3 className="t-3">{step.title}</h3>
-                <p className="prose mt-1.5">{step.text}</p>
-              </div>
+      <section className="on-dark bg-night">
+        <div className="wrap py-24 lg:py-36">
+          <SectionHead eyebrow="The process" title="Seven steps, in this order" />
+          <ol className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {cleaningSteps.map((step, i) => (
+              <li key={step.title} className="bg-night p-8 lg:p-10">
+                <span aria-hidden="true" className="block font-serif text-6xl leading-none text-accent lining-nums">
+                  {i + 1}
+                </span>
+                <h3 className="t-3 mt-7">{step.title}</h3>
+                <p className="note mt-3">{step.text}</p>
+              </li>
+            ))}
+            <li className="flex items-end bg-red p-8 lg:p-10">
+              <Link href="/request-a-quote?service=Industrial%20cleaning" className="link text-white!">
+                Start with an inspection
+              </Link>
             </li>
-          ))}
-        </ol>
+          </ol>
+        </div>
       </section>
 
-      <section className="sheet py-24 lg:py-36">
-        <h2 className="t-2 lg:[grid-column:c_1/c_5]">What your plant gains</h2>
-        <div className="prose mt-8 gap-12 md:columns-2 lg:mt-1 lg:[grid-column:c_5/main-end]">
-          {benefits.map((b) => (
-            <p key={b.title} className="mb-6 break-inside-avoid">
-              <strong className="block font-sans font-semibold text-ink">{b.title}</strong>
-              {b.text}
-            </p>
-          ))}
+      <section className="wrap grid gap-x-20 gap-y-12 py-24 lg:grid-cols-12 lg:py-36">
+        <div className="rise lg:col-span-4">
+          <p className="eyebrow mb-6">The result</p>
+          <h2 className="t-2">What your plant gains</h2>
         </div>
+        <dl className="grid gap-x-12 sm:grid-cols-2 lg:col-span-8">
+          {benefits.map((b) => (
+            <div key={b.title} className="border-t border-line py-7">
+              <dt className="t-3 text-ink">{b.title}</dt>
+              <dd className="mt-2">{b.text}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <Closing

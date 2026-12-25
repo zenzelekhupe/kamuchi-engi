@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Mona_Sans, Source_Serif_4 } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Curtain } from "@/components/curtain";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { WhatsAppLauncher } from "@/components/whatsapp-launcher";
 import { email, officeList, siteName, siteUrl } from "@/content/site";
 import "./globals.css";
 
-const mona = Mona_Sans({ variable: "--font-mona", subsets: ["latin"], axes: ["wdth"] });
-const sourceSerif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin"], axes: ["opsz"] });
+const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], style: ["normal", "italic"] });
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#111215" };
 
 const organisation = {
   "@context": "https://schema.org",
@@ -50,11 +51,11 @@ const organisation = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-ZA" className={`${mona.variable} ${sourceSerif.variable} antialiased`} data-scroll-behavior="smooth">
+    <html lang="en-ZA" className={`${cormorant.variable} ${manrope.variable} antialiased`} data-scroll-behavior="smooth">
       <body className="font-sans">
         <a
           href="#main"
-          className="btn btn-blue fixed top-2 left-2 z-50 -translate-y-24 focus:translate-y-0"
+          className="btn btn-red fixed top-2 left-2 z-50 -translate-y-24 focus:translate-y-0"
         >
           Skip to content
         </a>
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <WhatsAppLauncher />
+        <Curtain />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation).replace(/</g, "\\u003c") }}

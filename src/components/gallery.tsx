@@ -60,7 +60,7 @@ export function Gallery() {
         className={
           item.part
             ? "aspect-square w-full object-contain transition-transform duration-500 group-hover:scale-105"
-            : "h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+            : "h-full w-full object-cover transition-transform duration-1000 ease-luxe group-hover:scale-[1.03]"
         }
         style={item.part ? undefined : { aspectRatio: ratio(item) }}
       />
@@ -68,7 +68,7 @@ export function Gallery() {
   );
 
   return (
-    <section id="gallery" aria-label="Gallery" className="wrap py-14 lg:py-20">
+    <section id="gallery" aria-label="Gallery" className="wrap py-14 lg:py-24">
       <div
         role="group"
         aria-label="Filter by category"
@@ -82,9 +82,9 @@ export function Gallery() {
               type="button"
               aria-pressed={filter === c.id}
               onClick={() => setFilter(c.id)}
-              className="-mb-px min-h-12 shrink-0 border-b-[3px] border-transparent font-medium whitespace-nowrap transition-colors hover:text-ink focus-visible:-outline-offset-3 aria-pressed:border-red aria-pressed:text-ink"
+              className="-mb-px min-h-13 shrink-0 border-b border-transparent text-[0.75rem] font-semibold tracking-[0.14em] whitespace-nowrap uppercase transition-colors hover:text-ink focus-visible:-outline-offset-3 aria-pressed:border-accent aria-pressed:text-ink"
             >
-              {c.label} <span className="text-[0.85em]">{count}</span>
+              {c.label} <span className="tracking-normal text-accent">{count}</span>
             </button>
           );
         })}
@@ -103,7 +103,7 @@ export function Gallery() {
               style={{ "--ratio": ratio(item), flexGrow: ratio(item) } as CSSProperties}
             >
               {tile(item)}
-              <p className="mt-3 leading-snug font-semibold text-ink">{item.title}</p>
+              <p className="t-3 mt-4 text-ink">{item.title}</p>
               <p className="note mt-1 max-w-sm">{item.caption}</p>
             </li>
           ))}
@@ -116,8 +116,8 @@ export function Gallery() {
             <li key={item.src.src} className="border-r border-b border-line">
               <div className="bg-[#eef2f5] px-5">{tile(item)}</div>
               <div className="p-4">
-                <p className="leading-snug font-semibold text-ink">{item.title}</p>
-                <p className="note mt-0.5">{item.caption}</p>
+                <p className="font-serif text-[1.3rem] leading-tight font-medium text-ink">{item.title}</p>
+                <p className="note mt-1">{item.caption}</p>
               </div>
             </li>
           ))}
@@ -129,7 +129,7 @@ export function Gallery() {
         aria-label={active ? active.title : "Image"}
         onKeyDown={onKeyDown}
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
-        className="lightbox on-dark m-auto max-h-none max-w-none bg-transparent p-0 text-white backdrop:bg-[rgb(20_23_28/0.97)]"
+        className="lightbox on-dark m-auto max-h-none max-w-none bg-transparent p-0 text-white backdrop:bg-[rgb(12_13_16/0.97)]"
       >
         {active && index !== null && (
           <figure className="flex h-dvh w-screen flex-col items-center justify-center gap-4 px-4 py-16 sm:px-20">
@@ -142,9 +142,9 @@ export function Gallery() {
               style={{ maxHeight: `min(72dvh, ${Math.round(active.src.height * 1.3)}px)` }}
             />
             <figcaption className="max-w-xl text-center">
-              <span className="block text-[1.15rem] font-semibold">{active.title}</span>
-              <span className="mt-1 block text-[#d3d8df]">{active.caption}</span>
-              <span className="mt-1 block text-[0.93rem] text-[#aab1bb]">
+              <span className="block t-3 text-ink">{active.title}</span>
+              <span className="mt-1 block text-white/80">{active.caption}</span>
+              <span className="mt-1 block note text-white/60">
                 {active.categories.map(label).join(", ")}. Image {index + 1} of {items.length}
               </span>
             </figcaption>
@@ -152,7 +152,7 @@ export function Gallery() {
               type="button"
               aria-label="Previous image"
               onClick={() => step(-1)}
-              className="absolute bottom-3 left-4 grid size-12 place-items-center bg-white/15 transition-colors hover:bg-white hover:text-ink sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2"
+              className="absolute bottom-3 left-4 grid size-12 place-items-center border border-white/30 bg-night/50 transition-colors duration-500 hover:border-red hover:bg-red sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2"
             >
               <ChevronIcon className="rotate-180" width={24} height={24} />
             </button>
@@ -160,7 +160,7 @@ export function Gallery() {
               type="button"
               aria-label="Next image"
               onClick={() => step(1)}
-              className="absolute right-4 bottom-3 grid size-12 place-items-center bg-white/15 transition-colors hover:bg-white hover:text-ink sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2"
+              className="absolute right-4 bottom-3 grid size-12 place-items-center border border-white/30 bg-night/50 transition-colors duration-500 hover:border-red hover:bg-red sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2"
             >
               <ChevronIcon width={24} height={24} />
             </button>
@@ -168,7 +168,7 @@ export function Gallery() {
               type="button"
               aria-label="Close image"
               onClick={() => dialog.current?.close()}
-              className="absolute top-3 right-4 grid size-12 place-items-center bg-white/15 transition-colors hover:bg-white hover:text-ink"
+              className="absolute top-3 right-4 grid size-12 place-items-center border border-white/30 bg-night/50 transition-colors duration-500 hover:border-red hover:bg-red"
             >
               <CloseIcon width={24} height={24} />
             </button>

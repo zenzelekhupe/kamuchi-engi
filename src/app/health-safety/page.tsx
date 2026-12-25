@@ -1,5 +1,8 @@
 import Image from "next/image";
 import { Closing } from "@/components/closing";
+import { PageHero } from "@/components/page-hero";
+import { SectionHead } from "@/components/section-head";
+import electrical from "@/images/general/mechanical-electrical.jpg";
 import fabrication from "@/images/general/fabrication.jpg";
 import cleaningInPlace from "@/images/site/cleaning-in-place.jpg";
 import { pageMetadata } from "@/lib/metadata";
@@ -37,72 +40,80 @@ const quality = [
 export default function HealthSafetyPage() {
   return (
     <>
-      <section className="on-dark sheet relative isolate content-end overflow-hidden bg-ink text-white lg:min-h-[42rem]">
-        <Image
-          src={fabrication}
-          alt="Welder working in a protective mask and heavy gloves"
-          fill
-          preload
-          sizes="100vw"
-          className="-z-20 object-cover object-[50%_12%]"
-        />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/50 lg:bg-ink/35" />
-        <h1 className="t-hero pt-56 lg:pt-40 lg:pb-16 lg:[grid-column:c_1/c_8]">Health, safety and environment</h1>
-        <p className="prose-lead mt-6 pb-12 lg:mt-0 lg:self-end lg:pb-[4.5rem] lg:[grid-column:c_9/main-end]">
-          We work beside running machinery, so safety shapes every job.
-        </p>
-      </section>
+      <PageHero
+        eyebrow="Our commitments"
+        title="Health, safety and environment"
+        intro="We work beside running machinery, so safety shapes every job."
+        image={fabrication}
+        position="50% 20%"
+      />
 
-      <section id="health-and-safety" className="sheet py-24 lg:py-40">
-        <div className="lg:[grid-column:c_1/c_8]">
-          <h2 className="t-2">Every employee answers for safety. Management leads on it.</h2>
-          <p className="prose-lead mt-7">
+      <section id="health-and-safety" className="wrap grid gap-x-20 gap-y-14 py-24 lg:grid-cols-12 lg:py-36">
+        <div className="lg:col-span-7">
+          <p className="eyebrow mb-6">Health and safety</p>
+          <h2 className="t-1">Every employee answers for safety. Management leads on it.</h2>
+          <p className="lead mt-7">
             We run our operations to protect our employees, our clients and everyone affected by our daily work.
           </p>
-          <dl className="mt-14">
+          <dl className="mt-12">
             {healthSafety.map((item) => (
-              <div key={item.title} className="grid gap-x-6 gap-y-1 border-t border-line py-5 last:border-b lg:grid-cols-[2fr_3fr] lg:items-baseline">
-                <dt className="t-3 font-semibold text-ink [font-stretch:90%]">{item.title}</dt>
-                <dd className="prose">{item.text}</dd>
+              <div key={item.title} className="grid gap-x-10 gap-y-1 border-t border-line py-6 last:border-b sm:grid-cols-[2fr_3fr] sm:items-baseline">
+                <dt className="t-3 text-ink">{item.title}</dt>
+                <dd>{item.text}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <figure className="mt-14 lg:sticky lg:top-[5.25rem] lg:mt-0 lg:self-start lg:[grid-column:c_9/full-end]">
+        <figure className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
           <Image
             src={cleaningInPlace}
             alt="Kamuchi technician wearing a hard hat and reflective overalls"
-            sizes="(min-width: 1024px) 40vw, 92vw"
-            className="reveal aspect-[3/4] w-full object-cover object-top"
+            sizes="(min-width: 1024px) 38vw, 92vw"
+            className="reveal aspect-[4/5] w-full object-cover object-top"
           />
-          <figcaption className="note mt-3">Hard hat and reflective overalls, during cleaning in place</figcaption>
+          <figcaption className="note mt-4">Hard hat and reflective overalls, during cleaning in place</figcaption>
         </figure>
       </section>
 
-      <section id="environment" className="on-dark sheet bg-blue py-20 text-white lg:py-32">
-        <h2 className="t-1 lg:[grid-column:c_1/c_9]">Environmental responsibility</h2>
-        <p className="prose-lead mt-8 lg:mt-20 lg:[grid-column:c_1/c_5]">
-          Kamuchi takes up its environmental responsibilities voluntarily, through policy and through action.
-        </p>
-        <ul className="prose-lead mt-10 lg:mt-20 lg:[grid-column:c_6/main-end]">
-          {environment.map((item) => (
-            <li key={item} className="border-t border-white/35 py-5 last:border-b">
-              {item}
-            </li>
-          ))}
-        </ul>
+      <section id="environment" className="on-dark bg-night">
+        <div className="wrap grid gap-x-20 gap-y-12 py-24 lg:grid-cols-12 lg:py-36">
+          <div className="rise lg:col-span-5">
+            <p className="eyebrow mb-6">Environment</p>
+            <h2 className="t-2">Environmental responsibility</h2>
+            <p className="lead mt-7">
+              Kamuchi takes up its environmental responsibilities voluntarily, through policy and through action.
+            </p>
+          </div>
+          <ul className="lg:col-span-7">
+            {environment.map((item) => (
+              <li key={item} className="border-t border-line py-6 font-serif text-[1.55rem] leading-snug text-ink last:border-b">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      <section id="quality" className="sheet py-24 lg:py-36">
-        <h2 className="t-2 lg:[grid-column:c_1/c_4]">Quality</h2>
-        <dl className="mt-8 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:mt-0 lg:gap-y-14 lg:[grid-column:c_5/main-end]">
-          {quality.map((item) => (
-            <div key={item.title}>
-              <dt className="t-3 font-semibold text-ink [font-stretch:90%]">{item.title}</dt>
-              <dd className="prose mt-2">{item.text}</dd>
-            </div>
-          ))}
-        </dl>
+      <section id="quality" className="bg-ivory">
+        <div className="wrap grid gap-x-20 gap-y-14 py-24 lg:grid-cols-2 lg:items-center lg:py-36">
+          <Image
+            src={electrical}
+            alt="Gloved technician testing contactors in an electrical panel"
+            sizes="(min-width: 1024px) 46vw, 92vw"
+            className="reveal aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+          />
+          <div>
+            <SectionHead eyebrow="Quality" title="Work that is measured, tailored and reported honestly" />
+            <dl>
+              {quality.map((item) => (
+                <div key={item.title} className="border-t border-line py-6 last:border-b">
+                  <dt className="t-3 text-ink">{item.title}</dt>
+                  <dd className="mt-1.5">{item.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
       </section>
 
       <Closing

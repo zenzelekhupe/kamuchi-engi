@@ -30,6 +30,11 @@ export const MailIcon = (p: IconProps) => (
     <path d="M3 5h18v14H3zM3.5 6l8.5 7 8.5-7" />
   </Stroke>
 );
+export const MenuIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M3 7h18M3 12h18M3 17h18" />
+  </Stroke>
+);
 export const CloseIcon = (p: IconProps) => (
   <Stroke {...p}>
     <path d="m5 5 14 14M19 5 5 19" />

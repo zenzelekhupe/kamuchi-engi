@@ -43,5 +43,5 @@ The profile gives no street addresses, so the site shows cities only. Adding `st
 ## Where the images come from
 
 - `src/images/site` and `src/images/parts`: taken from the 2022 Kamuchi Engineering company profile. The component pictures, rooftop unit, ceiling cassette and conveyor bend look like supplier or catalogue images. Kamuchi should confirm it may publish them.
-- `src/images/general`: free-licence Unsplash photographs that illustrate a type of work or an industry. They are never presented as Kamuchi projects. All of them have been toned to one cool black and white, so on this site colour means a picture from the company profile and black and white means illustration. Keep that rule when adding pictures.
+- `src/images/general`: free-licence Unsplash photographs that illustrate a type of work or an industry. They are never presented as Kamuchi projects: keep captions and alt text neutral when adding pictures.
 - `public/brand/kamuchi-logo.svg`: the logo, extracted as vector artwork from the profile.
